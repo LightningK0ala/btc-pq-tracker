@@ -1,0 +1,27 @@
+# Site-wide settings and the home page ("State of play").
+# Bump last_updated whenever content changes; it is shown on every page.
+
+title: Bitcoin & Post-Quantum
+tagline: The state of play on Bitcoin's move to post-quantum signatures
+# Public address of the site, used for the absolute links in the feed. Override it
+# without editing this file: BASE_URL=... in the environment, or local/site.yaml.
+base_url: https://example.invalid/
+last_updated: 2026-12-10
+
+# Five lines, newest situation first. Markdown allowed.
+summary:
+  - "**No post-quantum change is in Bitcoin yet**, and none is scheduled. BIP-360 (P2MR) and BIP-361 (legacy sunset) are merged as *drafts* only."
+  - "On **2026-12-02** US agencies said AI companies had found weaknesses in \"some cryptography currently in use\". They gave no algorithm and judged it not an \"immediate and widespread threat\". Anthropic and OpenAI confirmed their part on 12-05. [What we know →](/what-we-know/)"
+  - "On **2026-12-03** nine Bitcoin Core contributors made post-quantum signatures their top priority, with draft proposals due by the **end of January 2027**."
+  - "Their **2026-12-07 design** adds a new output with SHRINCS (hash-based) and P-521 leaves plus a \"Tripwire\". The fiercest debates are about the Tripwire, the missing plain secp256k1 option and P-521. [Proposals →](/proposals/)"
+  - "**What to do with ~7M exposed BTC** (freeze, throttle, rescue or nothing) is unresolved, and the core group takes no stance. [Exposure →](/exposure/)"
+
+next_dates:
+  - date: 2027-01-31
+    what: Core group's draft BIPs (signature scheme, Script integration, at least one output type) due
+  - date: 2027-03
+    what: Cloudflare and Google expect their post-quantum certificate authorities to be live (Prince, 12-09)
+  - date: 2027-03-15
+    what: Chrome stops trusting ECDSA P-256 certificate-authority keys
+  - date: 2027-12-31
+    what: Cloudflare's target to be fully post-quantum (moved up from 2029)

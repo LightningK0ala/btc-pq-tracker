@@ -1,0 +1,1116 @@
+# Timeline entries. Order in this file does not matter for display:
+# the Timeline page sorts by date within each era, the home page and feed show newest first.
+#
+# Fields:
+#   date               YYYY-MM-DD, or YYYY-MM / YYYY when the day is unknown (used for sorting)
+#   when               optional display text instead of the date ("late Jul 2026", "2026-12-03 21:22")
+#   era                early | proposals-2024 | freeze-debate-2025 | drafts-2026 | december-2026
+#   track              bitcoin-dev | government | ai-labs | quantum | industry
+#   confirmation       primary | optech | secondary | unconfirmed  (see the Sources & method page)
+#   confirmation_note  optional plain-words caveat shown next to the sources
+#   key_moment         optional, true for the handful of turning points
+#   chart              optional short label: marks this entry on the Mentions chart
+#   text               Markdown, one or two sentences
+#   who                people or organisations involved
+#   sources            list of {label, url}; or source_note when there is no link
+#
+# Add an entry: copy one, edit it, bump last_updated in site.yaml, run `npm run deploy`.
+
+entries:
+  - date: 2010-06-14
+    era: early
+    track: bitcoin-dev
+    confirmation: unconfirmed
+    confirmation_note: exact post not located
+    text: "Satoshi on a SHA-256 break: agree on the honest chain beforehand and switch hash."
+    who: Satoshi Nakamoto
+    sources:
+      - label: The Block (quote)
+        url: https://www.theblock.co/amp/post/330108/heres-what-satoshi-said-to-do-if-quantum-computing-cracks-bitcoin
+  - date: 2010-07-10
+    era: early
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"Major Meltdown" thread: if signatures break gradually, "we can still transition to something stronger"; users re-sign coins to a new algorithm. This is the first migration plan.'
+    who: Satoshi Nakamoto
+    sources:
+      - label: bitcointalk msg 2133
+        url: https://bitcointalk.org/index.php?topic=202.msg2133#msg2133
+  - date: 2013-08-05
+    era: early
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"Preparing for the Cryptopocalypse": Lamport and Merkle-tree hash signatures are simpler and intuitively secure against classical and quantum attackers.'
+    who: Gregory Maxwell
+    sources:
+      - label: bitcoin-dev
+        url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2013-August/003059.html
+  - date: "2013"
+    era: early
+    track: bitcoin-dev
+    confirmation: optech
+    confirmation_note: original 2013 post not located
+    text: Commit-then-reveal ("Fawkescoin" / Guy Fawkes signatures). Every later commit/reveal rescue scheme descends from it.
+    who: Adam Back
+    sources:
+      - label: Optech 2025-04-04
+        url: https://bitcoinops.org/en/newsletters/2025/04/04/#securely-proving-utxo-ownership-by-revealing-a-sha256-preimage
+  - date: 2016-12-20
+    era: early
+    track: government
+    confirmation: primary
+    text: NIST opens its post-quantum standardisation call.
+    who: NIST
+    sources:
+      - label: csrc.nist.gov
+        url: https://csrc.nist.gov/News/2016/Public-Key-Post-Quantum-Cryptographic-Algorithms
+  - date: 2018-02-12
+    era: early
+    track: bitcoin-dev
+    confirmation: primary
+    text: bitcoin-dev thread "Transition to post-quantum". Tim Ruffing points to his commit-reveal address-recovery idea.
+    who: Tristan Hoy, Tim Ruffing
+    sources:
+      - label: bitcoin-dev
+        url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2018-February/015715.html
+  - date: "2018"
+    when: 2018 (spring)
+    era: early
+    track: bitcoin-dev
+    confirmation: primary
+    text: Tadge Dryja teaches Lamport signatures and their trade-offs in MIT MAS.S62.
+    who: Tadge Dryja
+    sources:
+      - label: MIT OCW
+        url: https://ocw.mit.edu/courses/mas-s62-cryptocurrency-engineering-and-design-spring-2018/
+  - date: 2019-03-19
+    era: early
+    track: bitcoin-dev
+    confirmation: optech
+    text: "Wuille: a fast quantum computer could steal over a third of all BTC, mostly because of address reuse, so hashed addresses give little real protection."
+    who: Pieter Wuille
+    sources:
+      - label: tweet
+        url: https://twitter.com/pwuille/status/1108097835365339136
+  - date: 2019-06-06
+    era: early
+    track: bitcoin-dev
+    confirmation: optech
+    text: CoreDev taproot session discusses the quantum exposure of key-path spends.
+    who: Core contributors
+    sources:
+      - label: transcript
+        url: https://diyhpl.us/wiki/transcripts/bitcoin-core-dev-tech/2019-06-06-taproot/
+  - date: 2021-03-15
+    era: early
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: primary, also covered by Optech
+    text: "\"Taproot loss of quantum protections\" PSA, relaying Mark Friedenbach's essay. The debate concludes that hashing doesn't really protect and that tapscript gives a recovery path. Nobody NACKs, and Taproot activates in Nov 2021."
+    who: Luke Dashjr, Mark Friedenbach, Matt Corallo and others
+    sources:
+      - label: bitcoin-dev
+        url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2021-March/018641.html
+  - date: 2022-07-05
+    era: early
+    track: government
+    confirmation: primary
+    confirmation_note: primary, not re-checked
+    text: NIST picks Kyber, Dilithium, Falcon and SPHINCS+.
+    who: NIST
+    sources:
+      - label: nist.gov
+        url: https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms
+  - date: 2022-09
+    era: early
+    track: government
+    confirmation: secondary
+    confirmation_note: nsa.gov could not be read; exact day unconfirmed
+    text: NSA publishes CNSA 2.0 (PQ suite and 2025–2035 migration milestones for national security systems).
+    who: NSA
+    sources:
+      - label: nsa.gov
+        url: https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/3148990/
+  - date: 2023-12-02
+    era: early
+    track: bitcoin-dev
+    confirmation: primary
+    text: Delving thread "Lamport signatures and other CAT tricks".
+    who: Ethan Heilman and others
+    sources:
+      - label: Delving 236
+        url: https://delvingbitcoin.org/t/lamport-signatures-and-other-cat-tricks/236
+  - date: 2024-04-29
+    era: proposals-2024
+    track: bitcoin-dev
+    confirmation: primary
+    text: "Lamport signatures usable today: they commit to the ECDSA signature's length, so P2SH/P2WSH spends gain partial PQ protection with no consensus change."
+    who: Ethan Heilman
+    sources:
+      - label: bitcoin-dev
+        url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAEM=y+XyW8wNOekw13C5jDMzQ-dOJpQrBC+qR8-uDot25tM=XA@mail.gmail.com/
+  - date: 2024-06-08
+    chart: "P2QRH (later BIP-360) proposed"
+    era: proposals-2024
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: "P2QRH proposed: a rough-draft BIP for a quantum-resistant SegWit output type. This is the origin of BIP-360."
+    who: Hunter Beast (cryptoquick)
+    sources:
+      - label: Delving 956
+        url: https://delvingbitcoin.org/t/proposing-a-p2qrh-bip-towards-a-quantum-resistant-soft-fork/956
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/Aee8xKuIC2s
+  - date: 2024-08-13
+    chart: "NIST publishes its first PQC standards"
+    era: proposals-2024
+    track: government
+    confirmation: primary
+    text: NIST finalises FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA/SPHINCS+).
+    who: NIST
+    sources:
+      - label: nist.gov
+        url: https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards
+  - date: 2024-09-27
+    era: proposals-2024
+    track: bitcoin-dev
+    confirmation: primary
+    text: "bitcoin/bips PR #1670 opened (P2QRH)."
+    who: Hunter Beast
+    sources:
+      - label: "PR #1670"
+        url: https://github.com/bitcoin/bips/pull/1670
+  - date: 2024-10-22
+    era: proposals-2024
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'conduition: too early to lock in a PQ address format. He proposes "Digests as Secret Keys" with a WOTS fallback.'
+    who: conduition
+    sources:
+      - label: Delving 956
+        url: https://delvingbitcoin.org/t/proposing-a-p2qrh-bip-towards-a-quantum-resistant-soft-fork/956
+  - date: 2024-11-12
+    era: proposals-2024
+    track: government
+    confirmation: primary
+    text: "NIST IR 8547 draft: ECDSA/RSA deprecated after 2030, disallowed after 2035."
+    who: NIST
+    sources:
+      - label: csrc.nist.gov
+        url: https://csrc.nist.gov/pubs/ir/8547/ipd
+  - date: 2024-12-09
+    chart: "Google announces the Willow chip"
+    era: proposals-2024
+    track: quantum
+    confirmation: primary
+    text: Google announces Willow, a 105-qubit chip with below-threshold error correction.
+    who: Google Quantum AI
+    sources:
+      - label: blog.google
+        url: https://blog.google/technology/research/google-willow-quantum-chip/
+  - date: 2024-12-15
+    era: proposals-2024
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"Trivial QC signatures with clean upgrade path": add a PQ opcode in tapscript now and disable the key path later. Dryja suggests a renewable restriction tied to a quantum puzzle.'
+    who: Matt Corallo; Dashjr, Towns, Dryja
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/8O857bRSVV8
+  - date: 2024-12-18
+    era: proposals-2024
+    track: bitcoin-dev
+    confirmation: primary
+    text: BIP number **360** assigned to P2QRH.
+    who: BIP editors
+    sources:
+      - label: BIP-360 changelog
+        url: https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
+  - date: 2025-02-11
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: "QRAMP: a hard migration deadline after which legacy-key outputs become unspendable."
+    who: Agustin Cruz
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/8PM6iZCeDMc
+  - date: 2025-03-11
+    era: freeze-debate-2025
+    track: government
+    confirmation: primary
+    text: NIST picks HQC as a backup KEM.
+    who: NIST
+    sources:
+      - label: nist.gov
+        url: https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption
+  - date: 2025-03-16
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: '"Against Allowing Quantum Recovery of Bitcoin": vulnerable coins should be made unspendable rather than "recovered" by quantum attackers. This starts the freeze debate.'
+    who: Jameson Lopp
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/uUK6py0Yjq0
+      - label: blog
+        url: https://blog.lopp.net/against-quantum-recovery-of-bitcoin/
+  - date: 2025-03-16
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: "\"Hashed keys are actually fully quantum secure\" (via commit/reveal), so don't destroy them."
+    who: Martin Habovštiak; replies from Wuille and Fournier
+    sources:
+      - label: bitcoin-dev
+        url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CALkkCJY=dv6cZ_HoUNQybF4-byGOjME3Jt2DRr20yZqMmdJUnQ@mail.gmail.com/
+  - date: 2025-04-04
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: STARK aggregation to absorb PQ signature size.
+    who: Ethan Heilman
+    sources:
+      - label: Delving 1584
+        url: https://delvingbitcoin.org/t/1584
+  - date: 2025-04-16
+    era: freeze-debate-2025
+    track: quantum
+    confirmation: secondary
+    text: Project Eleven launches the Q-Day Prize (1 BTC for breaking toy ECC keys on quantum hardware).
+    who: Project Eleven
+    sources:
+      - label: The Block
+        url: https://www.theblock.co/post/351079/
+  - date: 2025-04-29
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: "Hourglass: rate-limit P2PK spends (about one per block) so a quantum thief can't dump Satoshi-era coins at once."
+    who: Hunter Beast
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/zmg3U117aNc
+  - date: 2025-05-09
+    era: freeze-debate-2025
+    track: industry
+    confirmation: secondary
+    text: BlackRock's IBIT S-1 amendment expands its quantum risk factor.
+    who: BlackRock
+    sources:
+      - label: Crypto Briefing
+        url: https://cryptobriefing.com/blackrock-quantum-risk-bitcoin-etf
+  - date: 2025-05-21
+    era: freeze-debate-2025
+    track: quantum
+    confirmation: primary
+    text: "Gidney: RSA-2048 is breakable with fewer than 1M noisy qubits in under a week (down from 20M)."
+    who: Craig Gidney (Google)
+    sources:
+      - label: arXiv 2505.15917
+        url: https://arxiv.org/abs/2505.15917
+  - date: 2025-05-28
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: Dryja's commit/reveal "Fawkescoin variant" as a soft fork.
+    who: Tadge Dryja
+    sources:
+      - label: bitcoin-dev
+        url: https://mailing-list.bitcoindevs.xyz/bitcoindev/cc2f8908-f6fa-45aa-93d7-6f926f9ba627n@googlegroups.com/
+  - date: 2025-05-28
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: Chaincode Labs report "Bitcoin and Quantum Computing" (4–10M BTC potentially vulnerable). Still the standard baseline.
+    who: Clara Shikhelman, Anthony Milton
+    sources:
+      - label: PDF
+        url: https://chaincode.com/bitcoin-post-quantum.pdf
+      - label: Delving 1730
+        url: https://delvingbitcoin.org/t/bitcoin-and-quantum-computing/1730
+  - date: 2025-06-08
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"OP_CAT Enables Winternitz Signatures" (about 2,000 vB prototype).'
+    who: conduition
+    sources:
+      - label: bitcoin-dev
+        url: https://mailing-list.bitcoindevs.xyz/bitcoindev/uCSokD_EM3XBQBiVIEeju5mPOy2OU-TTAQaavyo0Zs8s2GhAdokhJXLFpcBpG9cKF03dNZfq2kqO-PpxXouSIHsDosjYhdBGkFArC5yIHU0=@proton.me/
+  - date: 2025-07-07
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'BIP-360 rewritten: P2QRH becomes "P2TR without the key path". PQ signatures are deferred to a future BIP. Heilman joins as co-author.'
+    who: Ethan Heilman, Hunter Beast
+    sources:
+      - label: Delving 1811
+        url: https://delvingbitcoin.org/t/changes-to-bip-360-pay-to-quantum-resistant-hash-p2qrh/1811
+  - date: 2025-07-13
+    chart: "Migration proposal (later BIP-361)"
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: '"A Post Quantum Migration Proposal" (later BIP-361). Phase A bans sends to vulnerable outputs; Phase B rejects ECDSA/Schnorr spends; optional Phase C allows recovery via a ZK seed proof. PR #1895 follows on 07-15.'
+    who: Jameson Lopp
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/uEaf4bj07rE
+  - date: 2025-07-17
+    when: 2025-07-17/18
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: speaker list unconfirmed
+    text: Quantum Bitcoin Summit, Presidio Bitcoin (San Francisco).
+    who: Presidio Bitcoin
+    sources:
+      - label: recap
+        url: https://presidiobitcoin.substack.com/p/insights-from-the-quantum-bitcoin
+  - date: 2025-07-23
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: Ruffing proves Taproot is PQ-secure as a commitment if restricted to script-path spends, so the key path can later be disabled.
+    who: Tim Ruffing
+    sources:
+      - label: ePrint 2025/1307
+        url: https://eprint.iacr.org/2025/1307
+  - date: 2025-08-04
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: QSAVE (no-burn migration and escrow). Reposted with five draft BIPs on 2026-09-22.
+    who: James Tagg
+    sources:
+      - label: bitcoin-dev
+        url: https://mailing-list.bitcoindevs.xyz/bitcoindev/SN6PR12MB2735280A252DD62231D1320AA523A@SN6PR12MB2735.namprd12.prod.outlook.com/
+  - date: 2025-09-17
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: BIP-360 renamed P2TSH (Pay-to-Tapscript-Hash). Announced 2025-12-19 with Isabel Foxen Duke as co-author.
+    who: Hunter Beast, Ethan Heilman, Isabel Foxen Duke
+    sources:
+      - label: bitcoin-dev
+        url: https://mailing-list.bitcoindevs.xyz/bitcoindev/7edb8e8f-064b-4409-9c6d-b4361c1e7df7n@googlegroups.com/
+  - date: 2025-11-24
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: "SLH-DSA optimisation: signing 10x faster, verification about as fast as ECC."
+    who: conduition
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/LAll07BHwjw
+  - date: 2025-12-05
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"Hash-based Signature Schemes for Bitcoin": SPHINCS+ variants tuned for Bitcoin. Finds no PQ analogue yet for xpubs, MuSig2 or FROST.'
+    who: Mikhail Kudinov, Jonas Nick (Blockstream)
+    sources:
+      - label: ePrint 2025/2203
+        url: https://eprint.iacr.org/2025/2203
+  - date: 2025-12-11
+    chart: "SHRINCS introduced"
+    era: freeze-debate-2025
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: "SHRINCS introduced: stateful hash-based signatures with a stateless SPHINCS+ fallback and static backups. It later becomes the cornerstone of the December 2026 design."
+    who: Jonas Nick
+    sources:
+      - label: Delving 2158
+        url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158
+  - date: 2025-12
+    era: freeze-debate-2025
+    track: industry
+    confirmation: secondary
+    text: Nic Carter vs Adam Back ("denial" vs "working quietly"). Carter vs Corallo continues in Feb 2026.
+    who: Nic Carter, Adam Back, Matt Corallo
+    sources: []
+    source_note: X
+  - date: 2026-01-22
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: primary, also covered by Optech
+    text: Falcon (FN-DSA) proposal. Optech notes it is effectively a hard fork; it goes dormant.
+    who: Giulio Golinelli
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/PsClmK4Em1E
+  - date: 2026-02-05
+    when: ~2026-02-05
+    era: drafts-2026
+    track: industry
+    confirmation: secondary
+    text: Strategy announces a "Bitcoin Security Program". Saylor puts the threat 10+ years out.
+    who: Michael Saylor
+    sources: []
+    source_note: —
+  - date: 2026-02-09
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"Algorithm Agility for Bitcoin": include a backup signature scheme in every P2MR output.'
+    who: Ethan Heilman
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/7jkVS1K9WLo
+  - date: 2026-02-10
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: BIP-360 renamed **P2MR** (Pay-to-Merkle-Root). Hourglass V2 caps P2PK spends at 1 output and 1 BTC per block.
+    who: BIP-360 authors; Mike Casey
+    sources:
+      - label: Hourglass V2
+        url: https://groups.google.com/g/bitcoindev/c/0E1UyyQIUA0
+  - date: 2026-02-11
+    chart: "BIP-360 merged as a draft"
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: BIP-360 (P2MR) merged into bitcoin/bips as Draft. It removes key-path spends and adds no PQ signatures. Number 361 assigned to Lopp's proposal the same day.
+    who: Hunter Beast, Ethan Heilman, Isabel Foxen Duke
+    sources:
+      - label: "PR #1670"
+        url: https://github.com/bitcoin/bips/pull/1670
+      - label: commit
+        url: https://github.com/bitcoin/bips/commit/eae7d9fc
+  - date: 2026-02-13
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"The limitations of cryptographic agility": old schemes must eventually be disabled. John Light: disabling is a worse threat to ownership than theft.'
+    who: Pieter Wuille; John Light, Heilman, conduition
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/O6l3GUvyO7A
+  - date: 2026-03-27
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: "SHRIMPS: about 2.5 KB signatures across multiple stateful devices."
+    who: Jonas Nick
+    sources:
+      - label: Delving 2355
+        url: https://delvingbitcoin.org/t/shrimps-2-5-kb-post-quantum-signatures-across-multiple-stateful-devices/2355
+  - date: 2026-03-30
+    chart: "Google lowers its qubit estimate"
+    when: 2026-03-30/31
+    era: drafts-2026
+    track: quantum
+    confirmation: primary
+    key_moment: true
+    text: "Google Quantum AI: secp256k1 breakable with ≤1,200 logical / <500k physical qubits in minutes, about 20x below earlier estimates. Circuits withheld; a zero-knowledge proof published instead. Google targets its own PQC migration for 2029."
+    who: Babbush, Gidney et al.; Justin Drake; Dan Boneh
+    sources:
+      - label: ePrint 2026/625
+        url: https://eprint.iacr.org/2026/625
+      - label: Google blog
+        url: https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/
+  - date: 2026-04-08
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: Working zk-STARK proof of BIP-32 seed knowledge, as a recovery path if EC spends are disabled.
+    who: Olaoluwa Osuntokun (roasbeef)
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI
+  - date: 2026-04-09
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"In defense of a PQ output type": ship a PQ output now and decide on disabling EC separately.'
+    who: Antoine Poinsot
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/JA3kDl8AmQg
+  - date: 2026-04-14
+    chart: "BIP-361 merged as a draft"
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: 'BIP-361 "Post Quantum Migration and Legacy Signature Sunset" merged as Draft/Informational. Phase A (about 3 years): no sends to legacy scripts. Phase B: legacy spends only via a quantum-safe rescue protocol.'
+    who: Jameson Lopp, Christian Papathanasiou, Ian Smith, Joe Ross, Steve Vaile, Pierre-Luc Dallaire-Demers
+    sources:
+      - label: BIP-361
+        url: https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki
+      - label: "PR #1895"
+        url: https://github.com/bitcoin/bips/pull/1895
+  - date: 2026-04-15
+    when: 2026-04-15/16
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: secondary
+    text: 'Freeze debate flares. Adam Back: optional upgrades, no forced freeze. BitMEX Research proposes a "canary fund" soft fork. Critics call BIP-361 confiscatory.'
+    who: Back, BitMEX Research, Lopp, Dryja
+    sources: []
+    source_note: CoinDesk, Decrypt
+  - date: 2026-04-24
+    era: drafts-2026
+    track: quantum
+    confirmation: primary
+    confirmation_note: company's own post
+    text: Q-Day Prize awarded for breaking a 15-bit ECC key on quantum hardware. Gidney had declined to take part, calling the premise flawed.
+    who: Project Eleven; Giancarlo Lelli
+    sources:
+      - label: Project Eleven
+        url: https://www.projecteleven.com/blog/project-eleven-awards-1-btc-q-day-prize-for-largest-quantum-attack-on-elliptic-curve-cryptography-to-date
+  - date: 2026-05-01
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: "PACTs: privately timestamp proof of key control now, to redeem frozen coins later."
+    who: Dan Robinson (Paradigm)
+    sources:
+      - label: paradigm.xyz
+        url: https://www.paradigm.xyz/2026/05/pacts-protecting-your-bitcoin-from-a-quantum-sunset
+  - date: 2026-06-19
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: BIP-360 v0.12.0 makes single-leaf P2MR anyone-can-spend. Reversed in December.
+    who: conduition
+    sources:
+      - label: "PR #2198"
+        url: https://github.com/bitcoin/bips/pull/2198
+  - date: 2026-06-22
+    era: drafts-2026
+    track: government
+    confirmation: primary
+    confirmation_note: cited by CISA; order text not read
+    text: 'US Executive Order 14412 "Securing the Nation Against Advanced Cryptographic Attacks": federal PQ key exchange by end of 2030, PQ signatures by end of 2031.'
+    who: White House
+    sources:
+      - label: Federal Register
+        url: https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks
+  - date: 2026-06-25
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: 'Tripwire / miner lockdown ("Giving teeth to expected EC disabling"): a spend from a NUMS key proves secp256k1 is broken and disables EC paths, or a hashrate majority triggers it.'
+    who: Pieter Wuille
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/aWYtPLVPZ3U
+      - label: Aug 18 follow-up
+        url: https://gnusha.org/pi/bitcoindev/td8wPWxRVg0rQIdP41uibTvWuIoCvGYpvfX022TaDurf-qu1TMm1TmWogw-JTs4C7Mt-97cvJCBW66z4g-Vc2fsSoo-Qxfm8Lcnd384Uink=@wuille.net/
+  - date: 2026-07
+    when: late Jul 2026
+    era: drafts-2026
+    track: industry
+    confirmation: secondary
+    text: "Bitcoin Security Consortium forms: BlackRock, Coinbase, Strategy, Fidelity Digital Assets, Galaxy, Block, Blockstream, ARK, Anchorage. $15M in aggregate pledges over 3 years, coordinated by Mike Schmidt (Brink)."
+    who: consortium
+    sources:
+      - label: The Block
+        url: https://theblock.co/post/409522/strategy-blackrock-form-bitcoin-security-consortium-to-prepare-for-quantum-computing-threat
+      - label: Galaxy
+        url: https://www.galaxy.com/insights/research/bitcoin-quantum-security-consortium
+  - date: 2026-07-27
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"PQC output type discussion": P2MR vs P2TRv2 vs P2TRH vs P2QR. Wuille leans toward a taproot-like P2TRv2 with a Tripwire. The thread runs to October.'
+    who: Pieter Wuille et al.
+    sources:
+      - label: Delving 2749
+        url: https://delvingbitcoin.org/t/pqc-output-type-discussion/2749
+  - date: 2026-07-28
+    era: drafts-2026
+    track: ai-labs
+    confirmation: primary
+    text: 'Anthropic: Claude Mythos Preview improves the best attack on HAWK (a NIST PQ signature candidate), "effectively cutting its key strength in half", and on round-reduced AES. This is the first public "AI finds flaws in the maths" result.'
+    who: Anthropic Frontier Red Team
+    sources:
+      - label: anthropic.com
+        url: https://www.anthropic.com/research/discovering-cryptographic-weaknesses
+  - date: 2026-08
+    when: 2026-08 (end)
+    era: drafts-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X
+    text: Coinbase co-hosts a Post-Quantum Bitcoin Workshop at Stanford.
+    who: Coinbase
+    sources:
+      - label: BSC on X
+        url: https://x.com/BTCconsortium/status/2115818349976277266
+  - date: 2026-08-20
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: "DropKick: minimal commit/reveal rescue. It cannot cover P2PK."
+    who: conduition
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/6SqWPfBf-p0
+  - date: 2026-08-24
+    era: drafts-2026
+    track: government
+    confirmation: primary
+    confirmation_note: official URL found by search
+    text: US Treasury Quantum-Readiness Task Force, with a digital-assets workstream.
+    who: US Treasury
+    sources:
+      - label: treasury.gov
+        url: https://home.treasury.gov/news/press-releases/sb0615
+  - date: 2026-08-26
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: "SHRINCS draft BIP: 48 B public key, ≥548 B stateful and 5,777 B stateless signatures, SLH-DSA compatible."
+    who: conduition for the SHRINCS working group
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8
+      - label: repo
+        url: https://github.com/SHRINCS/shrincs-bip
+  - date: 2026-09-18
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: BIP number unconfirmed
+    text: Draft "BIP-362" output public-key exposure classification (PR still open).
+    who: duncan0k
+    sources:
+      - label: "PR #2294"
+        url: https://github.com/bitcoin/bips/pull/2294
+  - date: 2026-10-16
+    era: drafts-2026
+    track: ai-labs
+    confirmation: primary
+    text: "Anthropic: Claude finds how the NIST P-curve seeds were generated (lrand48 seeded from a timestamp). This makes a backdoor in those curves much less plausible, and is later used to justify P-521."
+    who: Anthropic Frontier Red Team
+    sources:
+      - label: anthropic.com
+        url: https://www.anthropic.com/research/ecdsa-curve-origins
+  - date: 2026-10-27
+    era: drafts-2026
+    track: government
+    confirmation: primary
+    text: "NIST IR 8547 final: ECC deprecated after 2030, disallowed after 2035."
+    who: NIST
+    sources:
+      - label: csrc.nist.gov
+        url: https://csrc.nist.gov/pubs/ir/8547/final
+  - date: 2026-10-29
+    era: drafts-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X
+    text: Coinbase's AI scan of Bitcoin Core v32.0rc1 finds two minor issues.
+    who: Coinbase / BSC
+    sources:
+      - label: X
+        url: https://x.com/BTCconsortium/status/2115802326489309547
+  - date: 2026-11-04
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"Quantum Landmines and Vulnerable Coin Auctions" (from one of the later nine signers).'
+    who: Cory Fields
+    sources:
+      - label: bitcoin-dev
+        url: https://groups.google.com/g/bitcoindev/c/ARMwWdWcz9A
+  - date: 2026-11-11
+    era: drafts-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X; the report itself unconfirmed
+    text: BSC and Presidio Bitcoin "Quantum Computing 101" report.
+    who: BSC
+    sources:
+      - label: X
+        url: https://x.com/BTCconsortium/status/2120513958096277963
+  - date: 2026-11-18
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: "Census: 35.6% of UTXO value (about 7.16M BTC) sits behind keys or scripts already on chain."
+    who: duncan0k
+    sources:
+      - label: Delving 3088
+        url: https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088
+  - date: 2026-11-19
+    era: drafts-2026
+    track: government
+    confirmation: primary
+    confirmation_note: PDF located; content read via news coverage
+    text: IOSCO report on quantum computing and markets. It flags dormant crypto assets but does not name Bitcoin.
+    who: IOSCO
+    sources:
+      - label: PDF
+        url: https://www.iosco.org/library/pubdocs/pdf/IOSCOPD833.pdf
+  - date: 2026-11-20
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"Post Quantum Recovery Framework": the essential-vs-accidental-secrets dilemma.'
+    who: Tadge Dryja
+    sources:
+      - label: Delving 3099
+        url: https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099
+  - date: 2026-11-27
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"Handling PQ signatures on the stack": the 520-byte element limit is too small.'
+    who: conduition
+    sources:
+      - label: Delving 3128
+        url: https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128
+  - date: 2026-11
+    when: late Nov 2026
+    era: drafts-2026
+    track: bitcoin-dev
+    confirmation: optech
+    text: "First SHRINCS security analysis: about 121–123-bit classical security, resting on three unproven assumptions."
+    who: Mikhail Kudinov
+    sources:
+      - label: repo
+        url: https://github.com/SHRINCS/Security-Analysis
+      - label: Optech 2026-12-04
+        url: https://bitcoinops.org/en/newsletters/2026/12/04/#shrincs-security-analysis
+  - date: 2026-11-30
+    era: december-2026
+    track: ai-labs
+    confirmation: primary
+    confirmation_note: repository is primary; details from news coverage
+    text: Anthropic releases four theoretical lattice papers, Lean-formalised. A quantum algorithm for module lattices (the problems under ML-KEM/ML-DSA) is "galactic", i.e. not practical.
+    who: Anthropic
+    sources:
+      - label: github.com/anthropics/formal-math
+        url: https://github.com/anthropics/formal-math/tree/main/lattices
+  - date: 2026-11-30
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X
+    text: "BSC: \"Bitcoin is unaffected… doesn't use lattice cryptography\". Adam Back: Bitcoin's PQ path is hash-based (SHRINCS)."
+    who: BSC, Adam Back
+    sources:
+      - label: X
+        url: https://x.com/BTCconsortium/status/2127444536263901449
+  - date: 2026-12-01
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X
+    text: "First Matthew Prince vague-post. Quoting Anthropic's \"it could not\" (pose a practical threat), he writes \"For now.\" Also: \"more around traditional crypto is coming. #bulkleup\"."
+    who: Cloudflare CEO
+    sources:
+      - label: X
+        url: https://x.com/eastdakota/status/2127610932608057833
+      - label: X
+        url: https://x.com/eastdakota/status/2127610614746861701
+  - date: 2026-12-01
+    era: december-2026
+    track: government
+    confirmation: primary
+    confirmation_note: link verified; PDF not opened
+    text: NSA advisory "Immediate Actions to Push Toward Post-Quantum" (PDF dated Dec 1, announced Dec 2).
+    who: NSA
+    sources:
+      - label: PDF
+        url: https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+  - date: 2026-12-02
+    era: december-2026
+    track: government
+    confirmation: primary
+    key_moment: true
+    text: 'NSA press release: national security systems must "immediately accelerate" the PQC transition. "Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use."'
+    who: NSA
+    sources:
+      - label: nsa.gov
+        url: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+  - date: 2026-12-02
+    chart: "US government statement"
+    era: december-2026
+    track: government
+    confirmation: primary
+    key_moment: true
+    text: 'Joint ONCD/NSA/CISA statement: AI ("SI") companies disclosed discoveries; "do not present an immediate and widespread threat"; urges expeditious upgrades. Names no algorithm and no company.'
+    who: ONCD, NSA, CISA
+    sources:
+      - label: cisa.gov
+        url: https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
+  - date: 2026-12-02
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: signer list differs between sources
+    key_moment: true
+    text: Industry joint statement backing the move to NIST PQC "as soon as possible". Anthropic's page lists Amazon, Anthropic, Apple, Cloudflare, Google, **Meta**, Microsoft, OpenAI and Oracle. Cloudflare's original X post listed **SpaceX** instead of Meta and was later edited. Most press says "eight companies".
+    who: tech consortium
+    sources:
+      - label: anthropic.com
+        url: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+      - label: Cloudflare X
+        url: https://x.com/Cloudflare/status/2128329287031800088
+  - date: 2026-12-02
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X
+    text: "Prince: \"This timeline isn't anywhere close to fast enough. #moresoon\""
+    who: Cloudflare CEO
+    sources:
+      - label: X
+        url: https://x.com/eastdakota/status/2128274634965696669
+  - date: 2026-12-03
+    when: 2026-12-03 03:25
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X
+    key_moment: true
+    text: "Prince: \"Do not ignore this… Yes, we were briefed on something. Yes, it's a big deal… post-quantum (maybe more appropriately called post-AI)\" (16.9M views). Also: \"Assume anything that uses RSA or Elliptic Curve cryptography\"; \"We're not doomed… but this is no longer a drill\"; \"I don't hold any crypto currency currently\"."
+    who: Cloudflare CEO
+    sources:
+      - label: X
+        url: https://x.com/eastdakota/status/2128329678633287903
+      - label: X
+        url: https://x.com/eastdakota/status/2128333858798186982
+      - label: X
+        url: https://x.com/eastdakota/status/2128381823898337691
+  - date: 2026-12-03
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: Chrome details from news coverage
+    text: 'Cloudflare "Project Quantum Leap": fully PQ by end of 2027, moved up from 2029. Google Chrome will distrust ECDSA P-256 CA keys from 2027-03-15.'
+    who: Cloudflare; Google
+    sources:
+      - label: Cloudflare blog
+        url: https://blog.cloudflare.com/project-quantum-leap/
+      - label: Google blog
+        url: https://blog.google/security/keeping-https-connections-safe-in-chrome
+  - date: 2026-12-03
+    era: december-2026
+    track: industry
+    confirmation: secondary
+    confirmation_note: price figures from news coverage; Saylor's post is primary
+    text: 'BTC falls double digits, to two-year lows around $51k, later below $50k. Outlets disagree on the figures. Saylor: "Prepared, not panicked." Matt Corallo calls the immediate implications a "nothingburger" (S).'
+    who: market; Saylor
+    sources:
+      - label: Decrypt
+        url: https://decrypt.co/384455/bitcoin-plunges-double-digits-as-big-tech-urges-switch-to-post-quantum-cryptography
+      - label: Saylor X
+        url: https://x.com/saylor/status/2128567013689938353
+  - date: 2026-12-03
+    when: 2026-12-03 21:22
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: 'Joint statement on post-quantum signature prioritization: "We are making the availability of post-quantum signatures in Bitcoin our top priority." Draft proposals by **end of January 2027**: a PQ signature scheme, its Script integration, and at least one new output type. "We are not aware of any concrete attacks, and have no non-public information." Signed as individuals.'
+    who: Antoine Poinsot, Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing
+    sources:
+      - label: Delving 3166
+        url: https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166
+      - label: bitcoin-dev
+        url: https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/
+  - date: 2026-12-03
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'Lopp on Hourglass: it "feel[s] more like giving up" on ownership proofs.'
+    who: Jameson Lopp
+    sources:
+      - label: bitcoin-dev
+        url: https://gnusha.org/pi/bitcoindev/CADL_X_fn+GKCWsF53r1yBv+gQWJ2D=CBF-g3MHMNAxebp-P+ag@mail.gmail.com/
+  - date: 2026-12-04
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: Edge post linked; Coinbase memo from news coverage
+    text: Microsoft Edge announces PQ certificate changes. Coinbase CEO declares a company-wide "Code Red" on quantum.
+    who: Microsoft; Brian Armstrong
+    sources:
+      - label: Edge blog
+        url: https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge
+      - label: Decrypt
+        url: https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum
+  - date: 2026-12-05
+    chart: "Anthropic and OpenAI statement"
+    era: december-2026
+    track: ai-labs
+    confirmation: primary
+    key_moment: true
+    text: 'Anthropic + OpenAI joint statement: researchers at both labs "separately found weaknesses in some of the cryptography that protects the internet… in the underlying mathematics". NIST PQ standards are unaffected and there is no immediate public threat. Methods are not published. Both are moving their own systems to PQ by H1 2027.'
+    who: Anthropic, OpenAI
+    sources:
+      - label: anthropic.com
+        url: https://www.anthropic.com/news/joint-statement-cryptography
+  - date: 2026-12-05
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: ECDLP Tripwire draft BIP posted.
+    who: conduition
+    sources:
+      - label: bitcoin-dev
+        url: https://gnusha.org/pi/bitcoindev/TFovB6Dw5oivezJm_SNCtkVmMVA_sQTLcqg_sFgAaBTJNT4_e-i06PVcfN1FfXrK0RJSQHAbQq-MfnoqdWQ2Ax3Rf7FiTzGAaMWVrETw240=@proton.me/
+  - date: 2026-12-06
+    when: 2026-12-06 01:05
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: the post is primary; the claim in it is unconfirmed
+    text: '"Keeping the Hybrid Dream Alive w/ a Bigger Curve": relays the unverified rumour that a new attack reduces n-bit curves to about n/3 bits (secp256k1 to about 85 bits). Proposes a "secp384k1" curve plus a PQ hybrid.'
+    who: Olaoluwa Osuntokun (roasbeef)
+    sources:
+      - label: bitcoin-dev
+        url: https://gnusha.org/pi/bitcoindev/CAO3Pvs_sXvnAVzVbzUmhFggqbYe6jcc571g=YVacoKiDxAqPXQ@mail.gmail.com/
+      - label: repo
+        url: https://github.com/Roasbeef/secp384k1
+  - date: 2026-12-06
+    era: december-2026
+    track: industry
+    confirmation: secondary
+    text: 'Ethereum Foundation: the BN254 pairing curve "should now be treated as insecure, including against classical, non-quantum attackers".'
+    who: Justin Drake, Antonio Sanso
+    sources:
+      - label: Cointelegraph
+        url: https://cointelegraph.com/news/bn254-explained-what-ethereums-warning-means-for-crypto
+  - date: 2026-12-06
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: '"Separate leaf types for ECC and PQC scripts" (precursor to the design).'
+    who: Pieter Wuille
+    sources:
+      - label: Delving 3288
+        url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288
+  - date: 2026-12-07
+    chart: "Developers publish an upgrade design"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    key_moment: true
+    text: "\"Design for a Bitcoin cryptography upgrade\": a P2MR-like Merkle tree. The PQC leaf uses SHRINCS (or hybrids with P-521 and secp256k1); the ECC leaf uses P-521 (or a P-521+secp256k1 hybrid). ECC leaves are expected to be disabled later, enshrined by a P-521 **Tripwire**. No ML-DSA (lattice concerns). \"We do not take a stance as a group on… 'freezing'\". Edited 12-08 to add secp256k1 hybrids. 164 posts by 12-10."
+    who: Antoine Poinsot for "Andrew" (surname not given; U), Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing
+    sources:
+      - label: Delving 3338
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
+  - date: 2026-12-07
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X
+    key_moment: true
+    text: "Bitcoin Security Consortium backs the developers' plan: members will \"help fund, review, and test these proposals, while respecting the independence of Bitcoin contributors\". Coinbase gives $1M to Localhost Research."
+    who: BSC (Anchorage, ARK, BlackRock, Block, Blockstream, Coinbase, Fidelity DA, Galaxy, Strategy)
+    sources:
+      - label: X
+        url: https://x.com/BTCconsortium/status/2129956288943505855
+      - label: X
+        url: https://x.com/BTCconsortium/status/2130031370755772914
+  - date: 2026-12-07
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: primary, seen during the resources survey
+    text: '"Kill the Curve or No Coin Left Behind?" essay.'
+    who: Jameson Lopp
+    sources:
+      - label: blog.lopp.net
+        url: https://blog.lopp.net/
+  - date: 2026-12-08
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X; backlash from news coverage
+    text: "Prince: \"And it won't even require a quantum computer it turns out…\" (quote-posting an ELI5 thread on quantum risk to BTC). This triggers the \"serial vagueposter\" backlash from Cameron Winklevoss, Samson Mow and others, plus a Community Note."
+    who: Cloudflare CEO
+    sources:
+      - label: X
+        url: https://x.com/eastdakota/status/2130185082015305914
+      - label: Decrypt
+        url: https://decrypt.co/384853/cloudflare-ceo-bitcoin-quantum-warning-backlash
+  - date: 2026-12-08
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X
+    text: "Prince: \"No I'm not short Bitcoin or any crypto…\""
+    who: Cloudflare CEO
+    sources:
+      - label: X
+        url: https://x.com/eastdakota/status/2130337135941361830
+  - date: 2026-12-08
+    era: december-2026
+    track: quantum
+    confirmation: unconfirmed
+    confirmation_note: "paper itself not located; BSC summary only"
+    text: "Google Quantum AI paper: splitting a secp256k1 attack across 13 networked (or 37 classically linked) QCs recovers a key in about 21 s, raising mempool-interception odds from about 61% to about 96%."
+    who: Google Quantum AI
+    sources:
+      - label: BSC summary on X
+        url: https://x.com/BTCconsortium/status/2130620752671949267
+  - date: 2026-12-08
+    when: 2026-12-08/09
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: "Pushback on the design: Robin Linus wants a ZK proof of any break before rushing. O'Beirne, Jager, Provoost and Loaec want plain secp256k1. Brandon Black and calle oppose a mandatory Tripwire. rijndael says SHRINCS has had little outside cryptanalysis. Ava Chow raises P-521 HSM and centralisation concerns. Poinsot concedes the omitted hybrids were \"an oversight\"."
+    who: various
+    sources:
+      - label: Delving 3338
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
+  - date: 2026-12-09
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'Counter-proposals: "Simply Modernized Bitcoin Cryptography" (SHRINCS + Decaf448, no Tripwire); RegScript and "CISA for PQ". BIP-360 v0.13.0 restores normal single-leaf execution (PR #2388).'
+    who: Maxim Orlovsky; Jeremy Rubin
+    sources:
+      - label: Delving 3459
+        url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459
+      - label: RegScript
+        url: https://gnusha.org/pi/bitcoindev/51d28938-a759-4d76-885c-c3c0959adc70n@googlegroups.com/
+      - label: "PR #2388"
+        url: https://github.com/bitcoin/bips/pull/2388
+  - date: 2026-12-09
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: post on X
+    text: 'Prince: Cloudflare and Google are racing to stand up PQ certs; "Feb/Mar is realistic".'
+    who: Cloudflare CEO
+    sources:
+      - label: X
+        url: https://x.com/eastdakota/status/2130542264661561735
+  - date: 2026-12-10
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'Wuille defends the Tripwire: "The need for an expectation of ECC disabling in new output types".'
+    who: Pieter Wuille
+    sources:
+      - label: Delving 3485
+        url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485
+  - date: 2026-12-10
+    era: december-2026
+    track: industry
+    confirmation: secondary
+    confirmation_note: letter itself not located
+    text: A Blockchain Association letter with 83 signers (Coinbase, PayPal, Block…) promises PQ roadmaps, with no deadline and no named scheme.
+    who: Blockchain Association
+    sources:
+      - label: Tech Times
+        url: https://techtimes.com/articles/332437/20261210/crypto-firms-promise-post-quantum-cryptography-roadmaps-83-signer-letter-that-sets-no-deadline.htm

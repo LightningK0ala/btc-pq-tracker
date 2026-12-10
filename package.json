@@ -1,0 +1,19 @@
+{
+  "name": "btc-pq-tracker",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Bitcoin and post-quantum: state of play, proposals, timeline",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node --test test/*.test.mjs && node build.mjs --check",
+    "deploy": "node build.mjs",
+    "refresh": "node scripts/refresh-mentions.mjs",
+    "snapshot": "cp state/mentions-counts.json data/mentions-counts.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "marked": "^18.4.1",
+    "yaml": "^2.9.1"
+  }
+}

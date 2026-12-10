@@ -1,0 +1,68 @@
+# "Exposure" page: how much BTC sits behind public keys a quantum (or other)
+# attacker could target. We link to the live sources rather than computing our own.
+#
+# estimates: source, figure, definition (what counts), as_of, cadence, url, note
+
+intro: |
+  "How much bitcoin is vulnerable?" gets answers from 10,000 BTC to more than 7 million BTC. Most of the gap comes from what each source counts. Coins are exposed when their public key is already on chain: old P2PK outputs, any reused address, and Taproot outputs, whose key is in the address itself. Some sources count all of these; others count only what an attacker could realistically sell.
+
+definitions:
+  - term: P2PK
+    meaning: The oldest output type (2009–2011, incl. coins attributed to Satoshi). The public key is the address. About 1.7M BTC.
+  - term: Reused addresses
+    meaning: Any address that has spent before reveals its key. This is mostly exchanges and old wallets, and is the largest bucket.
+  - term: Taproot (P2TR)
+    meaning: The key is encoded in the address. About 0.19M BTC.
+  - term: Not exposed
+    meaning: Hashed addresses (P2PKH, P2WPKH and others) that have never spent. They are safe at rest, but exposed briefly while a spend waits in the mempool.
+
+estimates:
+  - source: duncan0k exposure index
+    figure: "7,164,754 BTC (35.6% of UTXO value)"
+    definition: Every output whose key or script is already on chain; uses the draft BIP-362 classes
+    as_of: block 975,019 (Nov 2026)
+    cadence: Per block, daily merge
+    url: https://github.com/duncan0k/btc-exposure-index
+    note: Open data (CC0) and code (MIT). The most transparent source.
+  - source: Glassnode "Exposed Supply"
+    figure: "7.12M BTC (35.4%, record on 2026-11-10)"
+    definition: "Latest buckets: Taproot 0.19M, P2PK attributed to Satoshi 1.10M, other P2PK 0.60M, reuse at exchanges 2.17M, other reuse 2.79M"
+    as_of: 2026-12-09
+    cadence: Daily
+    url: https://studio.glassnode.com/charts/supply.Exposed?a=BTC
+    note: Commercial analytics. Write-up at insights.glassnode.com.
+  - source: Project Eleven "Bitcoin Risq List"
+    figure: "~6.9M BTC \"at immediate risk\""
+    definition: Address database with a stated reason per address
+    as_of: weekly (date not shown)
+    cadence: Weekly
+    url: https://bitcoin-risq-list.projecteleven.com/
+    note: Run by a post-quantum security vendor with a commercial interest in the topic.
+  - source: Galaxy Research
+    figure: "under 7M BTC"
+    definition: Exposed supply after Binance moved about 340k BTC to fresh addresses
+    as_of: 2026-12-06
+    cadence: Ad hoc
+    url: https://www.galaxy.com/insights/research/bitcoin-quantum-computing-risk
+    note: Galaxy is a member of the Bitcoin Security Consortium. December figure seen in press coverage.
+  - source: Chaincode Labs report
+    figure: "4–10M BTC (20–50%) potentially vulnerable"
+    definition: Range across exposure scenarios
+    as_of: 2025-05
+    cadence: One-off
+    url: https://chaincode.com/bitcoin-post-quantum.pdf
+    note: The baseline most papers cite.
+  - source: CoinShares
+    figure: "~10,200 BTC of \"real market risk\""
+    definition: Only large exposed holdings an attacker could realistically sell
+    as_of: 2026-02
+    cadence: One-off
+    note: The low outlier. Useful as a counterpoint.
+
+checkers:
+  - name: Is my key public?
+    url: https://shridlock.github.io/is-my-key-public/
+    note: Runs in your browser. Also finds about 130k BTC whose keys were revealed only on Bitcoin Cash and other forks.
+  - name: BitGo BTC Quantum Resistance Score
+    url: https://www.bitgo.com/btc-quantum-resistance-score/
+    note: Vendor tool. Excludes Taproot and P2PK by design.

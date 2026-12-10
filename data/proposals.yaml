@@ -1,0 +1,332 @@
+# Proposals on the table. One entry per proposal; order = order on the page.
+#
+# Fields:
+#   id            anchor on the Proposals page (lower-case, dashes)
+#   name          display name
+#   layer         one of: full-upgrade, signature-scheme, script, trigger,
+#                 output-type, legacy-coins, wallet-standard, alternative
+#   stage         one of: idea, design, draft-external, draft-merged,
+#                 implemented, activated, dormant, closed
+#   status        one line, free text (what the stage means for this one)
+#   authors       free text
+#   last_change   YYYY-MM-DD of the last substantive change
+#   summary       one line for the status table
+#   objection     one line: the biggest criticism
+#   what          Markdown: what it does
+#   criticisms    list of Markdown strings (who said what, with links)
+#   links         list of {label, url}
+#
+# Status as checked on 2026-12-10.
+
+proposals:
+  - id: core-design
+    name: Core-group "Design for a Bitcoin cryptography upgrade"
+    layer: full-upgrade
+    stage: design
+    status: High-level design on Delving Bitcoin; BIP drafts with code promised by 2027-01-31
+    authors: Antoine Poinsot (posting), Andrew (surname not given), Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing
+    last_change: 2026-12-08
+    summary: New output type with a SHRINCS leaf and a P-521 leaf, plus hybrids and a Tripwire
+    objection: Mandatory Tripwire is paternalistic; no plain secp256k1 option; P-521 is an NSA/NIST curve
+    what: |
+      A new segwit output that commits to a Merkle tree of tapscript-like leaves ("like P2MR"), with two leaf versions:
+
+      - **PQC leaf:** SHRINCS signatures, or hybrids SHRINCS+P-521 and SHRINCS+P-521+secp256k1.
+      - **ECC leaf:** P-521, or a P-521+secp256k1 hybrid.
+
+      ECC leaves come with a consensus-enshrined expectation that they will be disabled later, through a P-521 NUMS-point **Tripwire** or a future soft fork. Wallets are therefore expected to always include a SHRINCS leaf.
+
+      It uses P-521 because confidence in 256-bit ECDLP "seems to be eroding", and leaves out ML-DSA because of recent lattice results. It is a new output rather than a taproot shape because a P-521 key does not fit taproot's 40-byte witness program. The group takes **no position on freezing old coins**. Edited on 2026-12-08 to add secp256k1 hybrids.
+    criticisms:
+      - "**No plain secp256k1 option**, so many won't migrate: James O'Beirne, Joost Jager, Sjors Provoost, Kevin Loaec, Adam Gibson, Shinobi. Poinsot conceded that leaving out the hybrids was \"an oversight\" ([#65](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/65)) but kept bare secp256k1 out."
+      - "**A mandatory Tripwire is paternalistic or close to confiscation:** Brandon Black (\"I personally will not migrate\", [#37](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/37)), calle (NACK, [#20](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/20)), benthecarman, moonsettler. Fabian Jahr: P2MR already hides keys, so the main argument for a Tripwire \"is gone\" ([#144](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/144))."
+      - "**P-521 vs a Koblitz-style bigger curve or Decaf448:** benthecarman, Brandon Black, Maxim Orlovsky. Tim Ruffing defends P-521's many off-the-shelf implementations ([#125](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/125))."
+      - "**HSM and centralisation pressure** from the curve choice: Ava Chow ([#113](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/113))."
+      - "**Reacting to an undisclosed attack:** Robin Linus wants a zero-knowledge proof of any break first ([#8](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/8)); conduition would not deploy new ECC until the attack is proven ([#71](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/71))."
+      - "**Do the minimum first** (P2MR + SHRINCS only): Jesse Posner, Joost Jager, Fabian Jahr."
+    links:
+      - { label: Delving 3338 (the design), url: "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" }
+      - { label: Joint statement (Delving 3166), url: "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166" }
+      - { label: Wuille on ECC disabling (Delving 3485), url: "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485" }
+
+  - id: shrincs
+    name: SHRINCS
+    layer: signature-scheme
+    stage: draft-external
+    status: Draft BIP outside bitcoin/bips ("highly experimental"), commits daily
+    authors: conduition, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Jonas Nick, remix7531
+    last_change: 2026-12-10
+    summary: Hash-based PQ signatures; small when the signer tracks state, SLH-DSA-compatible fallback otherwise
+    objection: Large stateless signatures; statefulness is a footgun; little outside review
+    what: |
+      Hash-based signatures whose security rests only on SHA-256. Each key commits to two signing paths:
+
+      - **Stateful:** 548–4,619 B signatures, for signers that reliably track state.
+      - **Stateless fallback:** 5,777 B, compared with 7,856 B for SLH-DSA-128s. It is SLH-DSA-compatible, so a plain seed backup always works and post-quantum HSMs can sign.
+
+      Public keys are 48 B. Implementation: libshrincs, in C with machine-checked proofs. Kudinov's analysis gives about 121–123-bit classical security, resting on three unproven assumptions.
+    criticisms:
+      - "Stateless signatures cost about 90x today's on-chain cost without a witness discount: Antoine Riard ([Optech](https://bitcoinops.org/en/newsletters/2026/09/04/#shrincs-draft-bip))."
+      - "Reusing state lets others forge signatures. The core design itself says \"wallet implementation problems are a concern\"."
+      - "No xpub, MuSig or FROST equivalents, which breaks HD multisig: SomberNight ([#81](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/81))."
+      - "Little independent cryptanalysis yet: rijndael ([#16](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/16))."
+    links:
+      - { label: SHRINCS BIP repo, url: "https://github.com/SHRINCS/shrincs-bip" }
+      - { label: Draft announcement (bitcoin-dev), url: "https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8" }
+      - { label: Original post (Delving 2158), url: "https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158" }
+      - { label: Security analysis, url: "https://github.com/SHRINCS/Security-Analysis" }
+
+  - id: checksigmux
+    name: CHECKSIGMUX (tapleaf 0xc2)
+    layer: script
+    stage: draft-external
+    status: Draft in the pqc-workgroup GitHub org, created 2026-12-05
+    authors: conduition, Ethan Heilman, Mikhail Kudinov, notmike
+    last_change: 2026-12-09
+    summary: CHECKSIG opcodes that pick the signature scheme from a 1-byte flag; 6 kB stack elements
+    objection: Large stack elements raise denial-of-service concerns; competes with separate ECC/PQC leaves
+    what: |
+      Defines tapleaf version 0xc2. CHECKSIG-family opcodes choose the signature scheme from a 1-byte flag on the public key. Unknown flags succeed, which leaves room for future schemes.
+
+      It also raises the stack-element limit from 520 B to 6,000 B. It works under P2TR as a soft fork, or in a P2MR-like output.
+    criticisms:
+      - "Denial-of-service concerns about large stack elements: Anthony Towns, Julian Moik and Pieter Wuille in [Delving 3128](https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128)."
+      - "Conflicts with Wuille's preference for separate ECC and PQC leaf versions ([Delving 3288](https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288)). Leaf version 0xc2 is also claimed by the Great Script Restoration proposal."
+    links:
+      - { label: CHECKSIGMUX repo, url: "https://github.com/pqc-workgroup/CHECKSIGMUX" }
+
+  - id: tripwire
+    name: ECDLP Tripwire
+    layer: trigger
+    stage: draft-external
+    status: Idea from June 2026; BIP draft posted to bitcoin-dev 2026-12-05
+    authors: Pieter Wuille (idea), conduition (draft)
+    last_change: 2026-12-05
+    summary: One-way consensus switch that turns off elliptic-curve spending paths once the curve is shown broken
+    objection: Too close to confiscation; weakens the case for migrating
+    what: |
+      A one-way consensus flag. It trips on either of two events:
+
+      - a spend from an output whose key is a "nothing up my sleeve" (NUMS) point, which only someone who can solve the discrete log could make;
+      - BIP-9 miner signalling, with a 20-year timeout.
+
+      Other rules, such as "disable ECC leaves", key off the flag. Wuille: it is "not a security mechanism". Its job is to make the expectation unambiguous that elliptic-curve paths in new outputs will be disabled.
+    criticisms:
+      - "The objections listed under the core-group design (Black, calle, benthecarman, O'Beirne, Jahr, moonsettler)."
+      - "False positives with the miner-lockdown variant: Boris Nagaev ([Optech](https://bitcoinops.org/en/newsletters/2026/07/03/#triggering-ec-disabling-with-a-nums-point-spend-or-hashrate-majority))."
+    links:
+      - { label: Wuille's original thread, url: "https://groups.google.com/g/bitcoindev/c/aWYtPLVPZ3U" }
+      - { label: conduition's BIP draft, url: "https://gnusha.org/pi/bitcoindev/TFovB6Dw5oivezJm_SNCtkVmMVA_sQTLcqg_sFgAaBTJNT4_e-i06PVcfN1FfXrK0RJSQHAbQq-MfnoqdWQ2Ax3Rf7FiTzGAaMWVrETw240=@proton.me/" }
+
+  - id: bip-360
+    name: BIP-360 Pay-to-Merkle-Root (P2MR)
+    layer: output-type
+    stage: draft-merged
+    status: Merged as Draft 2026-02-11; v0.13.0
+    authors: Hunter Beast, Ethan Heilman, Isabel Foxen Duke
+    last_change: 2026-12-09
+    summary: Taproot without the key path; hides keys until spend
+    objection: Does nothing until PQ signatures exist; costlier than taproot
+    what: |
+      A SegWit v2 output (`bc1z…`) that is essentially Taproot with no key path. Keys stay hidden until they are spent, which protects coins at rest against long-exposure attacks.
+
+      It does not protect a transaction waiting in the mempool, because that needs post-quantum signature opcodes, which it leaves to another BIP.
+
+      Renamed P2QRH (2024) → P2TSH (2025-09) → P2MR (2026-02). PR #2388 (merged 2026-12-09) reverted a June change that had made single-leaf trees anyone-can-spend. There is a regtest implementation in Bitcoin Core (about 96 lines of consensus change) but no Core pull request.
+    criticisms:
+      - "About 15% costlier than taproot for single-key use, with weaker incentives than a taproot-like \"P2TRv2\" whose elliptic-curve path can be disabled later: Antoine Poinsot and Pieter Wuille ([Delving 2749](https://delvingbitcoin.org/t/pqc-output-type-discussion/2749))."
+      - "Of no use without post-quantum signatures, which the authors acknowledge. Ruffing showed taproot's script paths are already post-quantum secure ([ePrint 2025/1307](https://eprint.iacr.org/2025/1307))."
+      - "The December core design uses a \"P2MR-like\" output. Whether it will be BIP-360 itself is unconfirmed."
+    links:
+      - { label: BIP-360 text, url: "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" }
+      - { label: "PR #1670 (merge)", url: "https://github.com/bitcoin/bips/pull/1670" }
+      - { label: "PR #2388 (v0.13.0)", url: "https://github.com/bitcoin/bips/pull/2388" }
+      - { label: bip360.org (authors' site), url: "https://bip360.org/" }
+
+  - id: bip-361
+    name: BIP-361 Post Quantum Migration and Legacy Signature Sunset
+    layer: legacy-coins
+    stage: draft-merged
+    status: Merged as Draft, Informational, 2026-04-14; no implementation
+    authors: Jameson Lopp, Christian Papathanasiou, Ian Smith, Joe Ross, Steve Vaile, Pierre-Luc Dallaire-Demers
+    last_change: 2026-04-20
+    summary: Phase out ECDSA/Schnorr spends after a post-quantum output exists
+    objection: Sets a confiscation precedent; ties enabling PQ to disabling elliptic curves
+    what: |
+      Comes into force after a post-quantum output type activates.
+
+      - **Phase A** (about 3 years later): no sends to vulnerable output types.
+      - **Phase B** (about 2 years after that): ECDSA/Schnorr spends are valid only through a quantum-safe rescue protocol, such as a STARK proof of BIP-32 seed knowledge or commit/reveal.
+
+      It supports Hourglass for P2PK outputs.
+    criticisms:
+      - "Tadge Dryja: \"I don't think this plan is viable\". Coupling PQ activation with disabling elliptic curves turns elliptic-curve users against both ([bitcoin-dev](https://gnusha.org/pi/bitcoindev/37ed2e5d-34cd-4391-84b8-5bcc6d42c617n@googlegroups.com/))."
+      - "Antoine Riard: a confiscation precedent, \"opening a Pandora box\"."
+      - "John Light: disabling a signature scheme threatens ownership more than theft does."
+      - "The nine-developer group explicitly declines to take a stance on freezing."
+    links:
+      - { label: BIP-361 text, url: "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" }
+      - { label: "PR #1895", url: "https://github.com/bitcoin/bips/pull/1895" }
+      - { label: Original proposal (bitcoin-dev), url: "https://groups.google.com/g/bitcoindev/c/uEaf4bj07rE" }
+
+  - id: bip-362
+    name: BIP-362 (proposed) Output Public Key Exposure Classification
+    layer: wallet-standard
+    stage: draft-external
+    status: Open pull request #2294, not merged; number taken from the PR title
+    authors: duncan0k
+    last_change: 2026-12-09
+    summary: Standard labels for whether an output's key is already exposed
+    objection: Not consensus; little debate so far
+    what: |
+      A wallet and analysis standard with four classes: `EXPOSED_AT_REST`, `EXPOSED_ON_SPEND`, `NOT_EXPOSED` and `UNDETERMINED`. It comes with 145 test vectors. The author's open exposure index uses it.
+    criticisms:
+      - "Little discussion yet. The file was reworked after editor feedback in November."
+    links:
+      - { label: "PR #2294", url: "https://github.com/bitcoin/bips/pull/2294" }
+      - { label: Exposure census (Delving 3088), url: "https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088" }
+
+  - id: bigger-curve
+    name: Bigger-curve hybrid (secp384k1)
+    layer: alternative
+    stage: idea
+    status: Mailing-list post plus code, 2026-12-06
+    authors: Olaoluwa Osuntokun (roasbeef)
+    last_change: 2026-12-06
+    summary: Keep elliptic curves, but on a larger Koblitz curve, hybridised with a PQ scheme
+    objection: Rests on an unverified rumour; a non-standard curve
+    what: |
+      Relays the rumour that a new attack reduces n-bit curves to about n/3 bits of security. Proposes a "secp384k1" Koblitz curve (and mentions a 512-bit candidate) hybridised with a post-quantum scheme, keeping MuSig2, xpubs and adapter signatures. In the design thread he then leaned towards P-521 for HSM compatibility.
+    criticisms:
+      - "The n/3 claim is a rumour that nobody has substantiated."
+      - "A new, unstandardised curve; the core group chose standard P-521 instead."
+    links:
+      - { label: bitcoin-dev post, url: "https://gnusha.org/pi/bitcoindev/CAO3Pvs_sXvnAVzVbzUmhFggqbYe6jcc571g=YVacoKiDxAqPXQ@mail.gmail.com/" }
+      - { label: secp384k1 repo, url: "https://github.com/Roasbeef/secp384k1" }
+
+  - id: simply-modernized
+    name: Simply Modernized Bitcoin Cryptography
+    layer: alternative
+    stage: design
+    status: Delving post, 2026-12-09
+    authors: Maxim Orlovsky
+    last_change: 2026-12-09
+    summary: P2MR + SHRINCS opcode + Decaf448 Schnorr opcodes; no Tripwire
+    objection: New opcodes where the existing ones would do; Curve448 has a smaller margin than P-521
+    what: |
+      A P2MR output with a single leaf type, a new SHRINCS checking opcode, and Decaf448 Schnorr opcodes. All existing tapscript rules, secp256k1 included, stay valid. There is no Tripwire, and wallets decide which signatures are safe to use.
+    criticisms:
+      - "moonsettler asks why it adds new opcodes instead of choosing the scheme in the existing CHECKSIG by key length ([#2](https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/2))."
+      - "Tim Ruffing prefers P-521's larger margin to Curve448's."
+    links:
+      - { label: Delving 3459, url: "https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459" }
+
+  - id: regscript
+    name: RegScript and "CISA for PQ"
+    layer: alternative
+    stage: draft-external
+    status: Design docs and BIP drafts on the author's site, 2026-12-09
+    authors: Jeremy Rubin
+    last_change: 2026-12-09
+    summary: Register-based script successor; one signature authorising several inputs
+    objection: Too new to have been reviewed
+    what: |
+      **RegScript** is a register-based script interpreter that can express hash-based signature verification generically, with C and Lean implementations and an equivalence proof.
+
+      **CISA for PQ** (scoped authorisation delegation) lets a P2MR input delegate authorisation to an earlier input in the same transaction. One large post-quantum signature can then cover many inputs.
+    criticisms:
+      - "No review yet."
+    links:
+      - { label: RegScript (bitcoin-dev), url: "https://gnusha.org/pi/bitcoindev/51d28938-a759-4d76-885c-c3c0959adc70n@googlegroups.com/" }
+      - { label: CISA for PQ (bitcoin-dev), url: "https://gnusha.org/pi/bitcoindev/61bae6d7-c880-4856-a15e-db0b88b2d4a2n@googlegroups.com/" }
+      - { label: RegScript playground, url: "https://jeremyrubin.github.io/regscript/index.html" }
+
+  - id: hourglass
+    name: Hourglass V2
+    layer: legacy-coins
+    stage: draft-external
+    status: Draft on the author's fork of bitcoin/bips; no number
+    authors: Hunter Beast (v1), Mike Casey (v2)
+    last_change: 2026-02-10
+    summary: Throttle P2PK spends to one input and 1 BTC per block
+    objection: Lopp says it "feels more like giving up" on proving ownership; miners could game it
+    what: |
+      A soft fork allowing only one P2PK input per block, capped at 1 BTC per block (about 144 BTC a day). A quantum attacker could then not dump the roughly 1.7M BTC held in P2PK outputs all at once. BIP-361's authors support it.
+    criticisms:
+      - "Holding the key is the only sign of ownership, so the protocol shouldn't restrict movement ([Optech](https://bitcoinops.org/en/newsletters/2026/03/06/#hourglass-v2-update))."
+      - "Jameson Lopp: it \"feel[s] more like giving up\" on ownership proofs and creates odd miner incentives ([bitcoin-dev](https://gnusha.org/pi/bitcoindev/CADL_X_fn+GKCWsF53r1yBv+gQWJ2D=CBF-g3MHMNAxebp-P+ag@mail.gmail.com/))."
+    links:
+      - { label: Hourglass V2 draft, url: "https://github.com/cryptoquick/bips/blob/hourglass-v2/bip-hourglass-v2.mediawiki" }
+      - { label: Delving 2246, url: "https://delvingbitcoin.org/t/hourglass-v2-update/2246" }
+
+  - id: rescue
+    name: Rescue schemes (commit/reveal, STARK seed proofs, PACTs, QSAVE, landmines)
+    layer: legacy-coins
+    stage: idea
+    status: Research and discussion; none has a BIP number. BIP-361 Phase B depends on one of them.
+    authors: Tadge Dryja, conduition, roasbeef, Dan Robinson, James Tagg, Cory Fields, Jeremy Rubin
+    last_change: 2026-11-20
+    summary: Let owners of exposed coins prove ownership after Q-day instead of losing them
+    objection: Each covers only some coin types; P2PK coins have nothing secret left to prove
+    what: |
+      - **Commit/reveal** (Dryja's "Lifeboat", conduition's DropKick, Rubin): commit to a spend safely now, reveal it later.
+      - **zk-STARK proof of BIP-32 seed knowledge** (roasbeef): a working prover exists.
+      - **PACTs** (Dan Robinson): privately timestamp proof of key control today, to redeem coins if they are frozen later.
+      - **QSAVE** (James Tagg): a no-burn transition with a second factor and custodians for "lost property".
+      - **Landmines and auctions** (Cory Fields): legacy spends after Q-day need collateral, which owners' hidden proofs can seize.
+
+      Dryja's framework sets out the dilemma: requiring "essential" secrets burns some coins, while accepting "accidental" ones lets some be stolen.
+    criticisms:
+      - "No scheme covers P2PK outputs, because their keys are already public and the owner holds no extra secret."
+      - "Miners could censor reveals: Antoine Riard on DropKick."
+      - "Auctions without the owner's consent are confiscation: Phlebas on landmines."
+    links:
+      - { label: Post Quantum Recovery Framework (Delving 3099), url: "https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099" }
+      - { label: DropKick (bitcoin-dev), url: "https://groups.google.com/g/bitcoindev/c/6SqWPfBf-p0" }
+      - { label: STARK seed proof (bitcoin-dev), url: "https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI" }
+      - { label: PACTs (Paradigm), url: "https://www.paradigm.xyz/2026/05/pacts-protecting-your-bitcoin-from-a-quantum-sunset" }
+      - { label: Landmines (bitcoin-dev), url: "https://groups.google.com/g/bitcoindev/c/ARMwWdWcz9A" }
+
+  - id: lattice-opcodes
+    name: ML-DSA and Falcon opcode proposals
+    layer: signature-scheme
+    stage: dormant
+    status: "PR #2398 open; #2381 and #2395 closed; Falcon proposal dormant"
+    authors: Various, mostly from outside the core contributor group
+    last_change: 2026-12-09
+    summary: Lattice-based signatures (NIST ML-DSA, Falcon) in script or a new witness version
+    objection: Large signatures; the core group avoids lattices after the 2026 lattice results; editors reject LLM-written drafts
+    what: |
+      Several drafts add lattice signatures in script or a new witness version. ML-DSA-65 signatures are 3,309 B with 1,952 B keys. Falcon-512 signatures are about 666 B.
+
+      Pull request #2398 (P2MR ML-DSA-65) is open. #2381 was closed for lack of list discussion. #2395 was closed with the comment that it "looks more like the output of one LLM prompt than a BIP".
+    criticisms:
+      - "Signature size: about 9.6x a P2TR key-path spend for ML-DSA-65 (review of #2398)."
+      - "The core group avoids lattices: \"recent breakthrough in lattice-based cryptography\" makes parameters chosen today a risk."
+      - "Falcon's constant-time signing is hard (conduition), and the Falcon implementation is effectively a hard fork (Optech)."
+    links:
+      - { label: "PR #2398", url: "https://github.com/bitcoin/bips/pull/2398" }
+      - { label: Falcon proposal (bitcoin-dev), url: "https://groups.google.com/g/bitcoindev/c/PsClmK4Em1E" }
+
+camps:
+  - camp: Freeze or sunset
+    proposals: BIP-361, QRAMP
+    argument: Better frozen than stolen and dumped by a quantum attacker.
+  - camp: Rate-limit
+    proposals: Hourglass V2
+    argument: Let the coins move, but slowly enough not to crash the market.
+  - camp: Rescue without burning
+    proposals: QSAVE, DropKick, commit/reveal, STARK seed proofs, PACTs
+    argument: Let real owners prove ownership, even after Q-day.
+  - camp: Market or auction
+    proposals: Cory Fields' landmines and auctions
+    argument: Make theft unprofitable, or at least collateralised.
+  - camp: Do nothing
+    proposals: (many, e.g. calle, John Light)
+    argument: Holding the key is ownership; the protocol shouldn't pick winners.
+  - camp: No stance (yet)
+    proposals: The nine-developer core group
+    argument: Ship a safe output type first and treat freezing as a separate fight.
+
+long_tail: |
+  About 20 further pre-BIPs and RFCs appeared on bitcoin-dev and Delving between 2026-12-03 and 2026-12-10, none with traction. They include Sundial, PWLR, PQR-3FA, Bitcoin.xp, Post-Quantum Address Agility, Evidence-graded settlement, PQOP, Contested Recovery and an opt-in chain split. Bitcoin's BIP editors are openly rejecting LLM-written drafts. BTQ "Bitcoin Quantum" is a company-run ML-DSA fork chain: a product, not a proposal for Bitcoin.

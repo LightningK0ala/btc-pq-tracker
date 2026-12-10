@@ -1,0 +1,112 @@
+# The "Mentions over time" chart (/mentions/).
+#
+# This file says what each line counts and where the numbers come from. The
+# numbers themselves are fetched by scripts/refresh-mentions.mjs into
+# state/mentions-counts.json (daily, by the systemd timer; see README.md);
+# data/mentions-counts.json is the committed snapshot the build falls back to.
+#
+# Chart annotations come from timeline.yaml: any entry with a `chart:` label.
+
+start: 2018-01-01   # a Monday. Weeks run Monday to Sunday, UTC.
+
+intro: >-
+  How much attention Bitcoin's post-quantum question gets, week by week since
+  2018, from three kinds of source: developers talking, code and BIP work, and
+  the general public reading up. The three are counted in different units, so
+  each line is shown as an index: 100 is that line's busiest week in the range
+  you are looking at, and 0 is a week with nothing.
+
+lines:
+  - id: dev
+    label: Developer discussion
+    unit: messages and posts
+    sources: [mailing-list, delving]
+  - id: code
+    label: Code and BIP work
+    unit: GitHub events
+    sources: [github-discussion, github-commits]
+  - id: interest
+    label: Public interest
+    unit: Wikipedia page views
+    sources: [wikipedia]
+
+sources:
+  mailing-list:
+    label: bitcoin-dev mailing list
+    url: https://gnusha.org/pi/bitcoindev/?q=nq%3Aquantum
+    query: "nq:quantum"
+    how: >-
+      Messages whose own text contains "quantum" (search `nq:quantum` on the
+      public-inbox archive at gnusha.org, which skips quoted text). The archive
+      covers the old Linux Foundation list from 2011 and the Google Groups list
+      since 2024. Counted by the message's Date header.
+
+  delving:
+    label: Delving Bitcoin, post-quantum tag
+    url: https://delvingbitcoin.org/tag/post-quantum
+    tag: post-quantum
+    how: >-
+      Every post in topics tagged post-quantum, counted on the day it was
+      posted (Discourse JSON API). The tag's earliest posts are from April 2025;
+      quantum topics without the tag are not counted.
+
+  github-discussion:
+    label: GitHub issues and pull requests
+    url: https://github.com/search?q=quantum+repo%3Abitcoin%2Fbitcoin+repo%3Abitcoin%2Fbips&type=issues
+    search:
+      - quantum repo:bitcoin/bitcoin
+      - quantum repo:bitcoin/bips
+    # A thread whose title or body matches this is about post-quantum work.
+    topic_pattern: "quantum|\\bP2QRH\\b|\\bP2MR\\b|SHRINCS|SPHINCS|SLH-DSA|ML-DSA|Lamport|BIP[- ]?36[01]\\b"
+    orgs: [SHRINCS]
+    how: >-
+      Issues and pull requests in bitcoin/bitcoin and bitcoin/bips that GitHub
+      search finds for "quantum". A thread whose title or description is about
+      post-quantum work (quantum, P2QRH, P2MR, SHRINCS, SPHINCS, SLH-DSA,
+      ML-DSA, Lamport, BIP-360/361) counts once when opened and once per
+      comment and review comment. A thread that only mentions quantum in
+      passing counts just the comments that say "quantum". Every issue, pull
+      request and comment in the SHRINCS repositories also counts (forks left
+      out).
+
+  github-commits:
+    label: GitHub commits
+    url: https://github.com/bitcoin/bips/commits/master/bip-0360.mediawiki
+    commit_search:
+      - quantum repo:bitcoin/bips
+      - quantum repo:bitcoin/bitcoin
+    paths:
+      - repo: bitcoin/bips
+        branches: [master]
+        paths: [bip-0360.mediawiki, bip-0360, bip-0361.mediawiki]
+      - repo: cryptoquick/bips
+        branches: [p2qrh, p2mr-v2]
+        paths: [bip-0360.mediawiki, bip-0360]
+    orgs: [SHRINCS]
+    how: >-
+      Commits whose message mentions "quantum" in bitcoin/bips and
+      bitcoin/bitcoin; commits touching the BIP-360 and BIP-361 files in
+      bitcoin/bips and the BIP-360 working branches (p2qrh, p2mr-v2) in
+      cryptoquick/bips; and every commit on the default branch of the SHRINCS
+      repositories. Each commit is counted once, by its author date.
+
+  wikipedia:
+    label: Wikipedia page views
+    url: https://pageviews.wmcloud.org/?project=en.wikipedia.org&platform=all-access&agent=user&redirects=0&range=all-time&pages=Post-quantum_cryptography|Shor%27s_algorithm|Lattice-based_cryptography|Hash-based_cryptography
+    articles:
+      - Post-quantum_cryptography
+      - Shor's_algorithm
+      - Lattice-based_cryptography
+      - Hash-based_cryptography
+    how: >-
+      Daily views by people (bots and crawlers excluded) of four English
+      Wikipedia articles, summed: Post-quantum cryptography, Shor's algorithm,
+      Lattice-based cryptography and Hash-based cryptography (Wikimedia
+      pageviews API). These measure interest in post-quantum cryptography in
+      general, not in Bitcoin alone.
+
+# Sources considered and left out, shown on the page.
+not_included:
+  - "**X (Twitter):** there is no free API for post counts, and scraping a signed-in account breaks X's terms."
+  - "**Google Trends:** no official API. Since 2018 it only gives monthly figures, and weekly ones would mean stitching five-year windows, each scaled differently, by scraping."
+  - "**GDELT news volume:** its API turned away the requests with a rate-limit notice, so it is not a source this site can depend on."

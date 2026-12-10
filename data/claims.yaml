@@ -1,0 +1,78 @@
+# "What we know" page: the December 2026 AI-cryptanalysis claims.
+#
+# statements: what the primary sources actually said, quoted verbatim.
+#   date, who, quote, url, note (optional)
+# unknowns:   open questions (Markdown strings)
+# rumours:    claims circulating without primary support.
+#   claim, source (who spread it), status (Markdown), url (optional)
+
+intro: |
+  On 2026-12-02 the US government said AI companies had found weaknesses in "some cryptography currently in use". Several things have not been said since: which algorithm is affected, by whom it was found, and how bad it is. This page keeps what has actually been stated, quoted word for word, apart from what is being inferred or rumoured.
+
+statements:
+  - date: 2026-12-02
+    who: NSA (press release)
+    quote: "Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. This threat, alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information."
+    url: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+    note: Advises national security system operators to "immediately accelerate" the move to post-quantum cryptography (CNSA 2.0).
+  - date: 2026-12-02
+    who: ONCD, NSA and CISA (joint statement)
+    quote: "Recently, American SI companies have disclosed discoveries that impact the security of some cryptography currently in use. Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography."
+    url: https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
+    note: Names no algorithm and no company.
+  - date: 2026-12-02
+    who: Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle (per Anthropic's page)
+    quote: "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible."
+    url: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+    note: The signer list differs by source. Cloudflare's original X post listed SpaceX instead of Meta and was later edited, and most press says "eight companies".
+  - date: 2026-12-03
+    who: Matthew Prince, Cloudflare CEO (on X)
+    quote: "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet."
+    url: https://x.com/eastdakota/status/2128329678633287903
+    note: Later the same night, "Assume anything that uses RSA or Elliptic Curve cryptography"; and on 12-08, "And it won't even require a quantum computer it turns out…". He gave no specifics.
+  - date: 2026-12-03
+    who: Nine Bitcoin Core contributors (joint statement)
+    quote: "We are not aware of any concrete attacks, and have no non-public information, but feel the time to act is now."
+    url: https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166
+  - date: 2026-12-05
+    who: Anthropic and OpenAI (joint statement)
+    quote: "In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST's post-quantum standards and they aren't an immediate threat to the public."
+    url: https://www.anthropic.com/news/joint-statement-cryptography
+    note: "Also: the weaknesses \"are also unrelated to Anthropic's recent papers on lattice cryptography\", methods are not being published, and both companies are moving their own systems to post-quantum cryptography in the first half of 2027."
+  - date: 2026-12-07
+    who: Core-group design post (Antoine Poinsot and others)
+    quote: "Confidence in one of these assumptions, secp256k1's ECDLP, seems to be eroding today, which may undermine Bitcoin's value proposition."
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
+    note: Calls it the "recently claimed cryptanalysis breakthrough" and links the Anthropic/OpenAI statement.
+
+unknowns:
+  - "**Which algorithm or curve** is affected. No government or lab statement names one."
+  - "**How large the effect is**: a small speed-up, a reduction in security bits, or something practical."
+  - "**Whether secp256k1 specifically** (Bitcoin's curve) is affected, or other curves (e.g. NIST P-256, pairing curves) or RSA."
+  - "**When details will be published.** The labs say they are \"not publishing our methods or exact discovery timelines\"."
+
+rumours:
+  - claim: "A new attack cuts n-bit elliptic curves to about n/3 bits of security, so secp256k1 would give ~85 bits instead of 128."
+    source: Relayed explicitly as rumour by Olaoluwa Osuntokun on bitcoin-dev (2026-12-06), citing NSA's long-standing preference for P-384 and Chrome dropping P-256 certificate authorities.
+    status: "**Unverified.** No primary source states it. Fabian Jahr has asked the core group to say whether its design assumes it."
+    url: https://gnusha.org/pi/bitcoindev/CAO3Pvs_sXvnAVzVbzUmhFggqbYe6jcc571g=YVacoKiDxAqPXQ@mail.gmail.com/
+  - claim: "Breaking Bitcoin \"won't even require a quantum computer\"."
+    source: Matthew Prince on X, 2026-12-08.
+    status: "**No evidence given.** An X Community Note and the government's own \"not an immediate and widespread threat\" assessment push back."
+    url: https://x.com/eastdakota/status/2130185082015305914
+  - claim: "The Anthropic lattice papers (2026-11-30) are the discovery."
+    source: Early speculation, 2026-11-30 to 12-02.
+    status: "**Denied.** Anthropic and OpenAI say the weaknesses \"are also unrelated to Anthropic's recent papers on lattice cryptography\"."
+    url: https://www.anthropic.com/news/joint-statement-cryptography
+  - claim: "Anthropic found it first and OpenAI reproduced it."
+    source: A single news outlet (Cryptonomist).
+    status: "**Unconfirmed.** The joint statement says only that the two labs found the weaknesses \"separately\"."
+  - claim: "Chrome's distrust of P-256 certificate authorities (from 2027-03-15) is because of the discovery."
+    source: Widespread inference.
+    status: "**Unconfirmed.** Google's announcement (2026-12-03) does not say so."
+    url: https://blog.google/security/keeping-https-connections-safe-in-chrome
+
+related:
+  - "The Ethereum Foundation said on 2026-12-06 that the BN254 pairing curve \"should now be treated as insecure, including against classical, non-quantum attackers\" (reported in the press; the Foundation's post was not checked). Whether this is related is unknown."
+  - "Google Quantum AI's March 2026 estimate, under 500,000 physical qubits to break secp256k1 in minutes, is a separate, public, quantum result ([Google blog](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/))."
+  - "In July and October 2026 Anthropic published earlier AI-found results: an improved attack on the post-quantum candidate HAWK, and the origin of the NIST curve seeds, which makes a backdoor in those curves much less plausible ([HAWK](https://www.anthropic.com/research/discovering-cryptographic-weaknesses), [curve seeds](https://www.anthropic.com/research/ecdsa-curve-origins))."

@@ -1,0 +1,11 @@
+# Example systemd user timer: runs btc-pq-refresh.service once a day.
+[Unit]
+Description=Daily refresh of the Bitcoin post-quantum tracker's mention counts
+
+[Timer]
+OnCalendar=*-*-* 06:20
+RandomizedDelaySec=20min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

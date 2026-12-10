@@ -1,0 +1,20 @@
+# Example systemd user unit: refresh the Mentions counts, then rebuild the site.
+# Copy it (and the .timer) to ~/.config/systemd/user/, set WorkingDirectory to
+# your checkout, then: systemctl --user daemon-reload &&
+#   systemctl --user enable --now btc-pq-refresh.timer
+[Unit]
+Description=Bitcoin post-quantum tracker: refresh the mention counts and rebuild the site
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Where you cloned the repo (%h is your home directory).
+WorkingDirectory=%h/btc-pq-tracker
+# `node` must be on the user manager's PATH; set Environment=PATH=... here if it is not.
+# GitHub calls need a token: Environment=GITHUB_TOKEN=..., or a signed-in `gh`.
+# Rebuild even when a source failed (it keeps its previous counts), then report the failure.
+ExecStart=/bin/sh -c 'node scripts/refresh-mentions.mjs; rc=$?; node build.mjs || exit 1; exit $rc'
+TimeoutStartSec=30min
+Nice=10
+NoNewPrivileges=yes
