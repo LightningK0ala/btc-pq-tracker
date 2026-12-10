@@ -65,7 +65,7 @@ npm run check                     # validate only
 npm run build                     # rebuild dist/
 ```
 
-`npm run deploy` is the same as `npm run build`.
+`npm run deploy` publishes the public site, https://quantum.satoshis.place/: it builds into `.deploy/site` with that address as `base_url` (leaving `dist/` alone), then uploads it with `site-deploy`, the maintainer's upload tool for the site's host. The host also rebuilds the site from `main` once a day after refreshing the counts, so push changes to `main` or the next daily build replaces them.
 
 ## Hosting
 
