@@ -9,6 +9,7 @@
 // siblings must be on the same filesystem. Both let the checkout be read-only.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, renameSync, existsSync, readdirSync, copyFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
@@ -20,6 +21,17 @@ const CHECK_ONLY = process.argv.includes('--check');
 const STATE_DIR = resolve(process.env.BTC_PQ_STATE_DIR || join(ROOT, 'state'));
 const DIST = resolve(process.env.BTC_PQ_DIST_DIR || join(ROOT, 'dist'));
 const OUT = DIST + '.tmp';
+// The commit the pages were built from, in <meta name="build">, so a deploy can
+// check that the live site is this build. "-dirty" marks uncommitted changes to
+// tracked files. BTC_PQ_BUILD_SHA overrides it (for a build outside a git checkout).
+const BUILD = process.env.BTC_PQ_BUILD_SHA || (() => {
+  try {
+    const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return git('rev-parse', 'HEAD') + (git('status', '--porcelain', '--untracked-files=no') ? '-dirty' : '');
+  } catch {
+    return 'unknown';
+  }
+})();
 
 // ---------- vocabularies ----------
 const TRACKS = {
@@ -193,6 +205,7 @@ function page({ path, title, description, body, scripts = [] }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="${esc(BUILD)}">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description || site.tagline)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23b45309'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">

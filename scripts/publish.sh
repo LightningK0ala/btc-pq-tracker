@@ -10,7 +10,7 @@
 #   3. npm run check;
 #   4. signed commit, rebase onto origin/main, check again;
 #   5. npm run deploy (the public site), then push to main;
-#   6. check the live pages answer 200 and show the new last_updated.
+#   6. check the live pages answer 200 and the home page is this commit's build.
 # On a failure before the push it puts the checkout back to origin/main, so
 # nothing broken is pushed or left behind. Exit codes: 0 published or nothing
 # to do, 2 path rule, 3 scrub, 4 check, 5 commit/sign, 6 rebase, 7 deploy, 8 push, 9 live check.
@@ -56,11 +56,15 @@ npm run --silent check >/tmp/btc-pq-check.log 2>&1 || { tail -20 /tmp/btc-pq-che
 npm run --silent deploy || { restore; fail 7 "deploy failed; nothing pushed, checkout reset to origin/main"; }
 git push -q origin HEAD:main || fail 8 "deployed but push failed: the live site is ahead of main until this is pushed"
 
-updated=$(node -e "import('yaml').then(Y=>console.log(Y.default.parse(require('fs').readFileSync('data/site.yaml','utf8')).last_updated))")
 for p in / /timeline/ /proposals/ /what-we-know/ /exposure/ /mentions/ /sources/ /feed.xml; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p")
   [ "$code" = 200 ] || fail 9 "$SITE$p answered $code after deploy"
 done
-curl -s "$SITE/" | grep -q "$updated" || fail 9 "live home page does not show last_updated $updated"
+# The build stamps every page with the commit it was built from; the live home
+# page must carry exactly this commit. (Fetched into a variable first: piping
+# curl into grep -q fails under pipefail when grep exits early.)
+sha=$(git rev-parse HEAD)
+home=$(curl -s "$SITE/")
+[[ $home == *"<meta name=\"build\" content=\"$sha\">"* ]] || fail 9 "live home page is not build $sha"
 
 echo "publish: $(git rev-parse --short HEAD) pushed to main and live at $SITE/"
