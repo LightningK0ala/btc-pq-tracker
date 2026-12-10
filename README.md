@@ -2,6 +2,10 @@
 
 A neutral reference on Bitcoin's move to post-quantum signatures: where each proposal stands, a dated and sourced timeline, what has actually been said about the December 2026 cryptography disclosures, how much bitcoin is exposed, and how much attention the question gets over time. Every timeline entry links its source and carries a confirmation label.
 
+Live at **https://quantum.satoshis.place**.
+
+**Support:** the tracker is funded by reader donations, with no sponsors. If you find it useful, [support it here](https://everpaid.app/pay/lightningk0ala/quantum-sats-4s7kz).
+
 It is a static site built from YAML data files by one Node script. Pages:
 
 - State of play
@@ -32,7 +36,7 @@ Needs Node 24 or later (tested on 24 and 26).
   - `claims.yaml`: the "What we know" page.
   - `exposure.yaml`: exposure estimates.
   - `mentions.yaml`: the Mentions chart's lines and sources, and the text explaining them.
-  - `site.yaml`: the home page summary, upcoming dates, `last_updated` and `base_url`.
+  - `site.yaml`: the home page summary, upcoming dates, `last_updated`, `base_url` and the donation link (`donate`).
 - `content/sources.md` is the Sources & method page, in Markdown.
 - `build.mjs` validates the data, renders the pages into `dist/`, writes `dist/feed.xml`, and checks every internal link and anchor. It needs two packages, `yaml` and `marked`.
   - On any error it stops and leaves `dist/` untouched. It builds into `dist.tmp/` and only swaps that into `dist/` once everything has passed.

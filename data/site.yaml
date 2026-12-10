@@ -8,6 +8,14 @@ tagline: The state of play on Bitcoin's move to post-quantum signatures
 base_url: https://example.invalid/
 last_updated: 2026-12-10
 
+# Donations: the "Support this tracker" button in the header, the footer line,
+# and {{donate_url}} in content/sources.md all use this link.
+donate:
+  url: https://everpaid.app/pay/lightningk0ala/quantum-sats-4s7kz
+  label: Support this tracker
+  short_label: Support        # shown in the header on narrow screens
+  footer: This tracker is funded by reader donations, with no sponsors.
+
 # Five lines, newest situation first. Markdown allowed.
 summary:
   - "**No post-quantum change is in Bitcoin yet**, and none is scheduled. BIP-360 (P2MR) and BIP-361 (legacy sunset) are merged as *drafts* only."

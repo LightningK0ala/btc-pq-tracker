@@ -109,6 +109,7 @@ const counts = countsFile ? JSON.parse(readFileSync(countsFile, 'utf8')) : null;
 
 if (!isUrl(site.base_url) || !site.base_url.endsWith('/')) fail('site.yaml', 'base_url must be an http(s) URL ending in /');
 if (!DATE_RE.test(String(site.last_updated))) fail('site.yaml', 'last_updated must be YYYY-MM-DD');
+if (!isUrl(site.donate?.url) || !site.donate.label || !site.donate.short_label || !site.donate.footer) fail('site.yaml', 'donate needs url, label, short_label and footer');
 for (const d of site.next_dates || []) if (!DATE_RE.test(String(d.date))) fail('site.yaml next_dates', `bad date ${d.date}`);
 
 const seenIds = new Set();
@@ -201,6 +202,7 @@ function page({ path, title, description, body, scripts = [] }) {
 <header class="site">
   <div class="wrap">
     <a class="brand" href="/">${esc(site.title)}</a>
+    <a class="support" href="${esc(site.donate.url)}" aria-label="${esc(site.donate.label)}"><span class="support-long">${esc(site.donate.label)}</span><span class="support-short" aria-hidden="true">${esc(site.donate.short_label)}</span></a>
     <nav aria-label="Main">${nav}</nav>
   </div>
 </header>
@@ -209,6 +211,7 @@ ${body}
 </main>
 <footer class="site">
   <div class="wrap">
+    <p class="fund">${esc(site.donate.footer)} <a href="${esc(site.donate.url)}">${esc(site.donate.label)} →</a></p>
     <p>Last updated <time datetime="${esc(site.last_updated)}">${esc(site.last_updated)}</time> · <a href="/feed.xml">Atom feed</a> · <a href="/sources/">Sources &amp; method</a></p>
   </div>
 </footer>
@@ -436,7 +439,7 @@ pages['/sources/'] = page({
   path: '/sources/',
   title: 'Sources & method',
   description: 'How this tracker works: neutrality, confirmation labels, tracks, corrections and other resources.',
-  body: `<h1>Sources &amp; method</h1>\n${marked.parse(sourcesMd, { gfm: true })
+  body: `<h1>Sources &amp; method</h1>\n${marked.parse(sourcesMd.replaceAll('{{donate_url}}', site.donate.url), { gfm: true })
     .replace(/<h2>([^<]+)<\/h2>/g, (_, t) => `<h2 id="${t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}">${t}</h2>`)
     .replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')}`,
 });

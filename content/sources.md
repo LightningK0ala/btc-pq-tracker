@@ -4,7 +4,7 @@ This site tracks the state of play on Bitcoin's move to post-quantum signatures.
 
 ## Neutrality
 
-- No sponsorship and no affiliate links. Vendors (wallets, custodians, post-quantum security firms) are cited only for facts, and marked as vendors.
+- Funded by reader donations; no sponsors and no affiliate links. If you find the tracker useful, [support it here]({{donate_url}}). Vendors (wallets, custodians, post-quantum security firms) are cited only for facts, and marked as vendors.
 - Every camp in the legacy-coin debate gets its strongest argument. The status table never editorialises.
 - Every timeline entry links to its source and carries a confirmation label (below).
 

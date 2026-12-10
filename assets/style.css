@@ -216,3 +216,13 @@ table.num th[scope="row"] { font-weight: normal; font-variant-numeric: tabular-n
 @media (max-width: 40rem) { table.num { font-size: .82rem; } table.num th, table.num td { padding-left: .35rem; padding-right: .35rem; } }
 table.num thead th { white-space: normal; text-align: right; } table.num thead th:first-child { text-align: left; }
 @media (max-width: 40rem) { .chart-tip { font-size: .78rem; padding: .4rem .5rem; max-width: 13.5rem; } .chart-tip strong { font-size: .9rem; } }
+
+/* ---------- Support (donation) link ---------- */
+header.site nav { flex-basis: 100%; }
+.support { margin-left: auto; align-self: center; display: inline-flex; align-items: center; min-height: 2rem; padding: 0.3rem 0.9rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+.support:hover, .support:focus-visible { background: var(--fg); color: var(--bg); }
+.support:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.support-short { display: none; }
+@media (prefers-color-scheme: dark) { .support { color: #141414; } }
+@media (max-width: 30rem) { .support-long { display: none; } .support-short { display: inline; } }
+footer.site .fund { color: var(--fg); }
