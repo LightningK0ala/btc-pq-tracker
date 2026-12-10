@@ -41,6 +41,7 @@ const ERAS = {
   'freeze-debate-2025': 'The freeze debate and the research build-up (2025)',
   'drafts-2026': 'Drafts merged; the output-type debate (Jan–Nov 2026)',
   'december-2026': 'The December 2026 shock',
+  'year-2027': '2027',
 };
 const LAYERS = {
   'full-upgrade': 'Full upgrade',

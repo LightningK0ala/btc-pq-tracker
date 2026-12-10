@@ -4,7 +4,7 @@
 # Fields:
 #   date               YYYY-MM-DD, or YYYY-MM / YYYY when the day is unknown (used for sorting)
 #   when               optional display text instead of the date ("late Jul 2026", "2026-12-03 21:22")
-#   era                early | proposals-2024 | freeze-debate-2025 | drafts-2026 | december-2026
+#   era                early | proposals-2024 | freeze-debate-2025 | drafts-2026 | december-2026 | year-2027
 #   track              bitcoin-dev | government | ai-labs | quantum | industry
 #   confirmation       primary | optech | secondary | unconfirmed  (see the Sources & method page)
 #   confirmation_note  optional plain-words caveat shown next to the sources

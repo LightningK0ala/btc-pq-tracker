@@ -96,6 +96,17 @@ systemctl --user daemon-reload && systemctl --user enable --now btc-pq-refresh.t
 journalctl --user -u btc-pq-refresh -n 30                # last run
 ```
 
+## Daily updates
+
+A scheduled agent updates the site once a day, following [EDITORIAL.md](EDITORIAL.md):
+
+1. `npm run collect` (`scripts/collect.mjs`) fetches what is new since the last run from the sources in the runbook: Delving Bitcoin, bitcoin-dev, bitcoin/bips and bitcoin/bitcoin, the SHRINCS and pqc-workgroup repos, Optech, NSA, CISA and NIST, Anthropic and OpenAI, arXiv and IACR ePrint. It writes `state/candidates.json` and leaves out anything already cited in `data/` or `content/`. It takes a few seconds and makes no choices.
+2. The agent reads the digest (and, optionally, key accounts on X in a browser), checks each item against its primary source, and edits `data/` and `content/` only.
+3. `scripts/publish.sh` refuses changes outside those folders, scrubs the diff, runs `npm run check`, makes a signed commit, deploys, pushes and checks the live pages. If any step before the push fails, it resets the checkout to `origin/main`.
+4. `node scripts/collect.mjs --mark-seen` records the digest's items as handled, so the next run starts from there.
+
+The scrub reads extra private patterns from `local/scrub-patterns.txt` if it exists (gitignored).
+
 ## Not included
 
-There is no feed-collector job: sources are watched by hand. Also left out: accounts, comments, a newsletter, its own exposure data, and price or market content.
+Accounts, comments, a newsletter, its own exposure data, and price or market content.

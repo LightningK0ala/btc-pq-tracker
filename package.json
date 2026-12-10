@@ -6,6 +6,7 @@
   "description": "Bitcoin and post-quantum: state of play, proposals, timeline",
   "scripts": {
     "build": "node build.mjs",
+    "collect": "node scripts/collect.mjs",
     "check": "node --test test/*.test.mjs && node build.mjs --check",
     "deploy": "BASE_URL=https://quantum.satoshis.place/ BTC_PQ_DIST_DIR=.deploy/site node build.mjs && site-deploy quantum.satoshis.place .deploy/site",
     "refresh": "node scripts/refresh-mentions.mjs",
