@@ -34,6 +34,7 @@ Timeline entries are filed under one track:
 Corrections are made in the data files and noted in the timeline or on the page concerned. To report an error, contact the maintainer with a link to the primary source.
 
 - **2026-12-10:** first version, seeded from research done on 2026-12-10.
+- **2026-12-10:** the 12-08 Google Quantum AI entry is now sourced to [the paper itself](https://arxiv.org/abs/2612.13694) (was `unconfirmed`, from a summary on X), and lists its authors.
 
 ## Other good resources
 

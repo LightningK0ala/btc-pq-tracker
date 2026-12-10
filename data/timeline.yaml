@@ -1055,11 +1055,13 @@ entries:
   - date: 2026-12-08
     era: december-2026
     track: quantum
-    confirmation: unconfirmed
-    confirmation_note: "paper itself not located; BSC summary only"
-    text: "Google Quantum AI paper: splitting a secp256k1 attack across 13 networked (or 37 classically linked) QCs recovers a key in about 21 s, raising mempool-interception odds from about 61% to about 96%."
-    who: Google Quantum AI
+    confirmation: primary
+    confirmation_note: the arXiv paper (v1)
+    text: "Google Quantum AI paper (with a KTH co-author): splitting a secp256k1 attack across at most 13 quantum-networked or 37 classically networked quantum computers recovers a key in about 21 s, raising the estimated success of mempool-interception attacks on Bitcoin from about 61% to about 96%. The estimate assumes fast-clock superconducting quantum computers."
+    who: Tanuj Khattar, Adam Zalcman, Martin Ekerå, Ryan Babbush, Craig Gidney
     sources:
+      - label: arXiv 2612.13694
+        url: https://arxiv.org/abs/2612.13694
       - label: BSC summary on X
         url: https://x.com/BTCconsortium/status/2130620752671949267
   - date: 2026-12-08
@@ -1178,3 +1180,55 @@ entries:
     sources:
       - label: "PR #2407"
         url: https://github.com/bitcoin/bips/pull/2407
+  - date: 2026-12-10
+    when: "2026-12-10 02:36 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: "Osuntokun proposes post-quantum onion routing for Lightning: a hybrid of today's key exchange and ML-KEM, with a draft specification to replace BOLT 4 and a proof-of-concept implementation. Route blinding is among the parts not yet covered."
+    who: Olaoluwa Osuntokun (roasbeef)
+    sources:
+      - label: Delving 3473
+        url: https://delvingbitcoin.org/t/hybrid-post-quantum-onion-routing-for-lightning-network/3473
+      - label: pq-sphinx repo
+        url: https://github.com/Roasbeef/pq-sphinx
+  - date: 2026-12-10
+    when: "2026-12-10 14:19 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: replies on X
+    text: "Murch, one of the nine, on why they are drafting before any proof: \"We think there is a non-negligible chance that ECC generally is significantly less secure than we thought until a week ago.\" \"A soft fork takes at least months. We are starting to prepare in case we need one.\""
+    who: Murch
+    sources:
+      - label: X
+        url: https://x.com/murchandamus/status/2131031100772495593
+      - label: X
+        url: https://x.com/murchandamus/status/2131032904469979297
+  - date: 2026-12-10
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: Delving thread and replies on X
+    text: "Tripwire debate: Shinobi says they have \"zero intent to support or use this proposal\", James O'Beirne asks what counts as \"broken\", and salvatoshi, in a related thread, suggests marking the scheme and any tripwire on each key instead of adding new leaf versions. Poinsot says the disabling now concerns only P-521, calls it \"a secondary goal\", and grants there \"could be a point\" in not letting it hinder the first migration off secp256k1, but says he would need compelling evidence that dropping it would raise adoption."
+    who: Shinobi; James O'Beirne; salvatoshi; Antoine Poinsot
+    sources:
+      - label: Delving 3485
+        url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485
+      - label: Delving 3288 (salvatoshi)
+        url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/21
+      - label: X (Poinsot)
+        url: https://x.com/darosior/status/2131065927034630343
+  - date: 2026-12-10
+    when: "2026-12-10 21:08 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: the authors' own measurements of research code they describe as unreviewed
+    text: "21 Fruits publishes an independent C implementation of SHRINCS that reproduces the authors' test vectors. On a hardware-wallet-class microcontroller, a stateful signature takes about 1 ms with caching and a stateless one 4.37 s."
+    who: 21 Fruits
+    sources:
+      - label: Delving 3338 (post 180)
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/180
+      - label: shrincs-c repo
+        url: https://github.com/21Fruits/shrincs-c
