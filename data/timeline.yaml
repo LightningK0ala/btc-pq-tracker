@@ -1095,6 +1095,31 @@ entries:
     sources:
       - label: X
         url: https://x.com/eastdakota/status/2130542264661561735
+  - date: 2026-12-09
+    era: december-2026
+    track: ai-labs
+    confirmation: secondary
+    confirmation_note: New York Times report, citing five people; read via The Block, NYT article not read
+    text: "The New York Times reports that at an Anthropic meeting with internet companies and agencies, attacking elliptic-curve cryptography was put at hundreds of millions to billions of dollars. secp256k1 was not named specifically."
+    who: Anthropic (per NYT sources)
+    sources:
+      - label: The Block
+        url: https://www.theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244
+  - date: 2026-12-09
+    when: "2026-12-09 22:58 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: replies on X; reported by The Block
+    text: "Corallo: if \"we're sitting here in March debating\" and a \"really substantial amount of Bitcoin\" hasn't left a secp256k1-only security model, \"I will almost certainly sell coins I've held since 2011\". In a reply on 12-10 (02:00 UTC): with a fork activated in February, \"something like 18 million BTC\" could move by the end of 2027, and then \"we *might* survive\"."
+    who: Matt Corallo
+    sources:
+      - label: X
+        url: https://x.com/TheBlueMatt/status/2130799236312908217
+      - label: X (18M reply)
+        url: https://x.com/TheBlueMatt/status/2130844974833131633
+      - label: The Block
+        url: https://www.theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244
   - date: 2026-12-10
     era: december-2026
     track: bitcoin-dev
@@ -1114,3 +1139,30 @@ entries:
     sources:
       - label: Tech Times
         url: https://techtimes.com/articles/332437/20261210/crypto-firms-promise-post-quantum-cryptography-roadmaps-83-signer-letter-that-sets-no-deadline.htm
+  - date: 2026-12-10
+    when: "2026-12-10 14:05 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: post on X; the backlash is not separately sourced
+    key_moment: true
+    text: "Corallo: don't wait for proof of a secp256k1 break. Proving one exists (revealing it, or a possibly broken ZKP) \"risks short-term mass theft of Bitcoin and anywhere from chaos to failure of the Bitcoin system\". An attack costing a few hundred million to a few billion USD may be within reach of organised crime, \"let alone North Korea\". The post drew heavy backlash; at 17:34 UTC he said he and Antoine Poinsot would answer questions live instead of in threads."
+    who: Matt Corallo
+    sources:
+      - label: X
+        url: https://x.com/TheBlueMatt/status/2131027485630533720
+      - label: X (live Q&A)
+        url: https://x.com/TheBlueMatt/status/2131080475506880888
+  - date: 2026-12-10
+    era: december-2026
+    track: industry
+    confirmation: primary
+    confirmation_note: Coinbase blog
+    key_moment: true
+    text: "Coinbase: 100% of the BTC it stores will be \"resistant to quantum and other known cryptographic attacks\" by **2027-01-19**, 85% of all assets it holds by the end of February 2027, and the goal is 100% by the end of 2027. \"There is no immediate threat, but it is time to update.\" No customer action needed. Unchained reports wallet rotation starts 12-16 and that \"resistant\" means keys that are not reused, not post-quantum signatures."
+    who: Coinbase
+    sources:
+      - label: Coinbase blog
+        url: https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates
+      - label: Unchained
+        url: https://unchainedcrypto.com/coinbase-flags-big-wallet-moves-as-it-sets-jan-19-quantum-target-for-custodied-bitcoin/

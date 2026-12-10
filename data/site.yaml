@@ -20,11 +20,13 @@ donate:
 summary:
   - "**No post-quantum change is in Bitcoin yet**, and none is scheduled. BIP-360 (P2MR) and BIP-361 (legacy sunset) are merged as *drafts* only."
   - "On **2026-12-02** US agencies said AI companies had found weaknesses in \"some cryptography currently in use\". They gave no algorithm and judged it not an \"immediate and widespread threat\". Anthropic and OpenAI confirmed their part on 12-05. [What we know →](/what-we-know/)"
-  - "On **2026-12-03** nine Bitcoin Core contributors made post-quantum signatures their top priority, with draft proposals due by the **end of January 2027**."
+  - "On **2026-12-03** nine Bitcoin Core contributors made post-quantum signatures their top priority, with draft proposals due by the **end of January 2027**. On 12-10 one of them, Matt Corallo, warned against waiting for proof of a break, which \"risks short-term mass theft\". [Timeline →](/timeline/)"
   - "Their **2026-12-07 design** adds a new output with SHRINCS (hash-based) and P-521 leaves plus a \"Tripwire\". The fiercest debates are about the Tripwire, the missing plain secp256k1 option and P-521. [Proposals →](/proposals/)"
-  - "**What to do with ~7M exposed BTC** (freeze, throttle, rescue or nothing) is unresolved, and the core group takes no stance. [Exposure →](/exposure/)"
+  - "**What to do with ~7M exposed BTC** (freeze, throttle, rescue or nothing) is unresolved, and the core group takes no stance. Coinbase says all the BTC it stores will be quantum-resistant by **2027-01-19**. [Exposure →](/exposure/)"
 
 next_dates:
+  - date: 2027-01-19
+    what: Coinbase's target for all the BTC it stores to be quantum-resistant (85% of all its assets by end of February)
   - date: 2027-01-31
     what: Core group's draft BIPs (signature scheme, Script integration, at least one output type) due
   - date: 2027-03
