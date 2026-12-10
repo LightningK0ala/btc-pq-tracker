@@ -1166,3 +1166,15 @@ entries:
         url: https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates
       - label: Unchained
         url: https://unchainedcrypto.com/coinbase-flags-big-wallet-moves-as-it-sets-jan-19-quantum-target-for-custodied-bitcoin/
+  - date: 2026-12-10
+    when: "2026-12-10 18:16 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: the pull request on GitHub
+    key_moment: true
+    text: "**SHRINCS submitted to bitcoin/bips** as PR #2407, \"BIP SHRINCS: a hash-based semi-stateful signature scheme\": the full specification and reference code of the signature scheme the core group's design relies on. It has no BIP number yet. Since the August draft the stateless path is no longer framed as a fallback, and the CHECKSIGMUX activation BIP has been split off. The authors say the date was planned since November 23 and that \"recent events were a sardonic coincidence\"."
+    who: "SHRINCS working group: Mike Casey, conduition, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Boris Nagaev, Jonas Nick, remix7531"
+    sources:
+      - label: "PR #2407"
+        url: https://github.com/bitcoin/bips/pull/2407

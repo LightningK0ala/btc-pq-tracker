@@ -5,7 +5,7 @@
 #   name          display name
 #   layer         one of: full-upgrade, signature-scheme, script, trigger,
 #                 output-type, legacy-coins, wallet-standard, alternative
-#   stage         one of: idea, design, draft-external, draft-merged,
+#   stage         one of: idea, design, draft-external, bip-pr, draft-merged,
 #                 implemented, activated, dormant, closed
 #   status        one line, free text (what the stage means for this one)
 #   authors       free text
@@ -23,7 +23,7 @@ proposals:
     name: Core-group "Design for a Bitcoin cryptography upgrade"
     layer: full-upgrade
     stage: design
-    status: High-level design on Delving Bitcoin; BIP drafts with code promised by 2027-01-31
+    status: High-level design on Delving Bitcoin; BIP drafts with code promised by 2027-01-31 (the SHRINCS signature BIP is in as bitcoin/bips PR #2407)
     authors: Antoine Poinsot (posting), Andrew (surname not given), Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing
     last_change: 2026-12-08
     summary: New output type with a SHRINCS leaf and a P-521 leaf, plus hybrids and a Tripwire
@@ -52,9 +52,9 @@ proposals:
   - id: shrincs
     name: SHRINCS
     layer: signature-scheme
-    stage: draft-external
-    status: Draft BIP outside bitcoin/bips ("highly experimental"), commits daily
-    authors: conduition, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Jonas Nick, remix7531
+    stage: bip-pr
+    status: "BIP PR open (#2407) since 2026-12-10: full specification and reference code, no BIP number assigned yet"
+    authors: "SHRINCS working group: Mike Casey, conduition, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Boris Nagaev, Jonas Nick, remix7531"
     last_change: 2026-12-10
     summary: Hash-based PQ signatures; small when the signer tracks state, SLH-DSA-compatible fallback otherwise
     objection: Large stateless signatures; statefulness is a footgun; little outside review
@@ -71,6 +71,7 @@ proposals:
       - "No xpub, MuSig or FROST equivalents, which breaks HD multisig: SomberNight ([#81](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/81))."
       - "Little independent cryptanalysis yet: rijndael ([#16](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/16))."
     links:
+      - { label: "BIP PR #2407", url: "https://github.com/bitcoin/bips/pull/2407" }
       - { label: SHRINCS BIP repo, url: "https://github.com/SHRINCS/shrincs-bip" }
       - { label: Draft announcement (bitcoin-dev), url: "https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8" }
       - { label: Original post (Delving 2158), url: "https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158" }

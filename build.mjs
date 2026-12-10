@@ -56,6 +56,7 @@ const STAGES = {
   idea: 'Idea',
   design: 'Design',
   'draft-external': 'Draft (external)',
+  'bip-pr': 'BIP PR open',
   'draft-merged': 'Merged BIP draft',
   implemented: 'Implemented',
   activated: 'Activated',
