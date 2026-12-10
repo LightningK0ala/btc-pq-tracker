@@ -18,7 +18,8 @@ import { weekOf, parseMailDate, mboxDates } from './mentions-lib.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = YAML.parse(readFileSync(join(ROOT, 'data/mentions.yaml'), 'utf8'));
-const STATE = join(ROOT, 'state/mentions-counts.json');
+// BTC_PQ_STATE_DIR moves state/ elsewhere, e.g. out of a read-only checkout.
+const STATE = join(process.env.BTC_PQ_STATE_DIR || join(ROOT, 'state'), 'mentions-counts.json');
 const SEED = join(ROOT, 'data/mentions-counts.json');
 const START = String(CONFIG.start);
 const UA = 'btc-pq-tracker/1.1 (weekly mention counts)';

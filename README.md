@@ -47,6 +47,11 @@ Needs Node 24 or later (tested on 24 and 26).
 - `BASE_URL=https://your.site/ npm run build`, or
 - a `local/site.yaml` file, which is gitignored, with `base_url: https://your.site/`. Any key in it overrides `data/site.yaml`.
 
+The build and the refresh write into the checkout by default (`dist/`, `state/`). To run them from a read-only copy, for example a package on a server, point them elsewhere:
+
+- `BTC_PQ_STATE_DIR`: where `npm run refresh` writes `mentions-counts.json` and the build reads it (default `state/`).
+- `BTC_PQ_DIST_DIR`: where the build puts the site (default `dist/`). It builds into a `.tmp` sibling and swaps it in, so the parent directory must be writable.
+
 ## Update content and redeploy
 
 ```sh

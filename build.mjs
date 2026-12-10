@@ -4,9 +4,12 @@
 //   node build.mjs --check  validate data and build into a scratch dir, then discard it
 //
 // Data lives in data/*.yaml and content/*.md. See README.md.
+// BTC_PQ_STATE_DIR (default state/) is where the refreshed counts are read from,
+// BTC_PQ_DIST_DIR (default dist/) where the site goes; its .tmp and .old
+// siblings must be on the same filesystem. Both let the checkout be read-only.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, renameSync, existsSync, readdirSync, copyFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { marked } from 'marked';
@@ -14,8 +17,9 @@ import { weekOf, weeksBetween } from './scripts/mentions-lib.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const CHECK_ONLY = process.argv.includes('--check');
-const OUT = join(ROOT, 'dist.tmp');
-const DIST = join(ROOT, 'dist');
+const STATE_DIR = resolve(process.env.BTC_PQ_STATE_DIR || join(ROOT, 'state'));
+const DIST = resolve(process.env.BTC_PQ_DIST_DIR || join(ROOT, 'dist'));
+const OUT = DIST + '.tmp';
 
 // ---------- vocabularies ----------
 const TRACKS = {
@@ -100,8 +104,8 @@ const exposure = load('data/exposure.yaml');
 const sourcesMd = readFileSync(join(ROOT, 'content/sources.md'), 'utf8');
 const mentions = load('data/mentions.yaml');
 // Live counts from the daily refresh if present, else the committed snapshot.
-const countsFile = ['state/mentions-counts.json', 'data/mentions-counts.json'].find((f) => existsSync(join(ROOT, f)));
-const counts = countsFile ? JSON.parse(readFileSync(join(ROOT, countsFile), 'utf8')) : null;
+const countsFile = [join(STATE_DIR, 'mentions-counts.json'), join(ROOT, 'data/mentions-counts.json')].find((f) => existsSync(f));
+const counts = countsFile ? JSON.parse(readFileSync(countsFile, 'utf8')) : null;
 
 if (!isUrl(site.base_url) || !site.base_url.endsWith('/')) fail('site.yaml', 'base_url must be an http(s) URL ending in /');
 if (!DATE_RE.test(String(site.last_updated))) fail('site.yaml', 'last_updated must be YYYY-MM-DD');
@@ -593,10 +597,10 @@ if (CHECK_ONLY) {
   rmSync(OUT, { recursive: true, force: true });
   console.log(`check ok: ${summary}`);
 } else {
-  const old = join(ROOT, 'dist.old');
+  const old = DIST + '.old';
   rmSync(old, { recursive: true, force: true });
   if (existsSync(DIST)) renameSync(DIST, old);
   renameSync(OUT, DIST);
   rmSync(old, { recursive: true, force: true });
-  console.log(`built dist/: ${summary}`);
+  console.log(`built ${DIST}: ${summary}`);
 }
