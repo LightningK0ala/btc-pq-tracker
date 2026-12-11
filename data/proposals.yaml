@@ -25,7 +25,7 @@ proposals:
     stage: design
     status: High-level design on Delving Bitcoin; BIP drafts with code promised by 2027-01-31 (the SHRINCS signature BIP is in as bitcoin/bips PR #2407)
     authors: Antoine Poinsot (posting), Andrew (surname not given), Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing
-    last_change: 2026-12-10
+    last_change: 2026-12-11
     summary: New output type with a SHRINCS leaf and a P-521 leaf, plus hybrids and a Tripwire
     objection: Mandatory Tripwire is paternalistic; no plain secp256k1 option; P-521 is an NSA/NIST curve
     what: |
@@ -38,10 +38,11 @@ proposals:
 
       It uses P-521 because confidence in 256-bit ECDLP "seems to be eroding", and leaves out ML-DSA because of recent lattice results. It is a new output rather than a taproot shape because a P-521 key does not fit taproot's 40-byte witness program. The group takes **no position on freezing old coins**. Edited on 2026-12-08 to add secp256k1 hybrids.
     criticisms:
-      - "**No plain secp256k1 option**, so many won't migrate: James O'Beirne, Joost Jager, Sjors Provoost, Kevin Loaec, Adam Gibson, Shinobi. Poinsot conceded that leaving out the hybrids was \"an oversight\" ([#65](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/65)) but kept bare secp256k1 out."
+      - "**No plain secp256k1 option**, so many won't migrate: James O'Beirne, Joost Jager, Sjors Provoost, Kevin Loaec, Adam Gibson, Shinobi. Poinsot conceded that leaving out the hybrids was \"an oversight\" ([#65](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/65)) but kept bare secp256k1 out. Wuille: \"The goal is getting to move off secp256k1. That won't happen by giving an option to keep using it.\" ([#186](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/186))"
       - "**A mandatory Tripwire is paternalistic or close to confiscation:** Brandon Black (\"I personally will not migrate\", [#37](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/37)), calle (NACK, [#20](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/20)), benthecarman, moonsettler. Fabian Jahr: P2MR already hides keys, so the main argument for a Tripwire \"is gone\" ([#144](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/144))."
       - "**What counts as \"broken\"?** James O'Beirne objects that a tripwire treats a break as all-or-nothing ([Delving 3485](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/14)). Wuille called it \"a fair point\", and argues that without a built-in expectation many wallets would never add a backup path ([3485](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485))."
       - "**P-521 vs a Koblitz-style bigger curve or Decaf448:** benthecarman, Brandon Black, Maxim Orlovsky. Tim Ruffing defends P-521's many off-the-shelf implementations ([#125](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/125))."
+      - "**P-521 validation cost:** Poinsot, an author of the design, says it is \"possibly more expensive than today per byte\", which would affect block validation time and mining centralisation; it \"can be brought down, not clear how much yet\" ([X](https://x.com/darosior/status/2131227343100223922))."
       - "**HSM and centralisation pressure** from the curve choice: Ava Chow ([#113](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/113))."
       - "**Reacting to an undisclosed attack:** Robin Linus wants a zero-knowledge proof of any break first ([#8](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/8)); conduition would not deploy new ECC until the attack is proven ([#71](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/71))."
       - "**Do the minimum first** (P2MR + SHRINCS only): Jesse Posner, Joost Jager, Fabian Jahr."

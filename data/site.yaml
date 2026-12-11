@@ -6,7 +6,7 @@ tagline: The state of play on Bitcoin's move to post-quantum signatures
 # Public address of the site, used for the absolute links in the feed. Override it
 # without editing this file: BASE_URL=... in the environment, or local/site.yaml.
 base_url: https://example.invalid/
-last_updated: 2026-12-10
+last_updated: 2026-12-11
 
 # Donations: the "Support this tracker" button in the header, the footer line,
 # and {{donate_url}} in content/sources.md all use this link.

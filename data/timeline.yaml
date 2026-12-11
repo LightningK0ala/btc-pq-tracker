@@ -1232,3 +1232,52 @@ entries:
         url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/180
       - label: shrincs-c repo
         url: https://github.com/21Fruits/shrincs-c
+  - date: 2026-12-11
+    when: "2026-12-11 00:21 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: "Wuille rules out a secp256k1-only leaf in the core design: \"The goal is getting to move off secp256k1. That won't happen by giving an option to keep using it.\" It could still be added if concerns about 256-bit curves prove unfounded, while removing it later would be much harder. vnprc had asked for it as the cheap everyday spend next to a SHRINCS backup (\"cheap insurance\"); Specter1 opposes it too."
+    who: Pieter Wuille; vnprc; Specter1
+    sources:
+      - label: Delving 3338 (Wuille)
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/186
+      - label: Delving 3338 (vnprc)
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/183
+      - label: Delving 3338 (Specter1)
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/185
+  - date: 2026-12-11
+    when: "2026-12-11 02:28 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: "Rubin drafts an extension to BIP-360 that lets a P2MR spend carry its script compressed (LZ4), so large verification scripts take less space. He is raising it now because doing it later would be more expensive."
+    who: Jeremy Rubin
+    sources:
+      - label: bitcoin-dev
+        url: https://gnusha.org/pi/bitcoindev/5db93e04-9559-4f89-a56e-ea5bd818f8dcn@googlegroups.com/
+      - label: Draft
+        url: https://github.com/JeremyRubin/bips-archive/blob/p2mr-program-compression/p2mr-program-compression.md
+  - date: 2026-12-11
+    when: "2026-12-11 03:19 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: reply on X
+    text: "Poinsot, an author of the core design, says P-521 is \"possibly more expensive than today per byte\" to validate, which \"would be an issue for block validation time (mining centralization pressure)\". It \"can be brought down, not clear how much yet\". SHRINCS's validation cost is \"not an issue\"."
+    who: Antoine Poinsot
+    sources:
+      - label: X
+        url: https://x.com/darosior/status/2131227343100223922
+  - date: 2026-12-11
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: the pull requests on GitHub
+    text: "Two vendor drafts are opened as BIP pull requests: Quantova's wallet standard for ML-DSA and SLH-DSA keys (derivation, descriptors, PSBT fields; PR #2409), and SCDO's rule letting an existing secp256k1 key bind an ML-DSA-44 key so that spends need both signatures (PR #2410). Neither has a BIP number."
+    who: Quantova (vendor); SCDO (vendor)
+    sources:
+      - label: "PR #2409"
+        url: https://github.com/bitcoin/bips/pull/2409
+      - label: "PR #2410"
+        url: https://github.com/bitcoin/bips/pull/2410
