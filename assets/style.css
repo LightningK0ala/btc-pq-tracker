@@ -170,9 +170,9 @@ figure.chart figcaption { font-size: .95rem; }
 figure.chart figcaption span { color: var(--muted); display: block; font-size: .85rem; }
 .legend { list-style: none; padding: 0; margin: .6rem 0 .25rem; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: .9rem; }
 .legend .unit, .table-view .unit { color: var(--muted); font-size: .85em; font-weight: normal; }
-.key { display: inline-block; width: 16px; height: 2px; border-radius: 1px; vertical-align: middle; margin-right: .4rem; position: relative; top: -1px; }
-.key.s1 { background: var(--s1); } .key.s2 { background: var(--s2); } .key.s3 { background: var(--s3); }
-h3 .key { width: 20px; height: 3px; }
+.swatch { display: inline-block; width: 16px; height: 2px; border-radius: 1px; vertical-align: middle; margin-right: .4rem; position: relative; top: -1px; }
+.swatch.s1 { background: var(--s1); } .swatch.s2 { background: var(--s2); } .swatch.s3 { background: var(--s3); }
+h3 .swatch { width: 20px; height: 3px; }
 .chart-box { width: 100%; min-height: 250px; }
 .chart-box svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .chart-box .grid line { stroke: var(--line); stroke-width: 1; }
