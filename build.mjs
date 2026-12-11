@@ -500,7 +500,7 @@ pages['/mentions/'] = page({
 </form>
 <figure class="chart" id="mentions">
   <figcaption><strong>Weekly mentions, as an index</strong> <span>100 = each line’s busiest week in the range shown</span></figcaption>
-  <ul class="legend">${chartLines.map((l, i) => `<li><span class="key s${i + 1}"></span>${esc(l.label)} <span class="unit">(${esc(l.unit)})</span></li>`).join('')}</ul>
+  <ul class="legend">${chartLines.map((l, i) => `<li><span class="swatch s${i + 1}"></span>${esc(l.label)} <span class="unit">(${esc(l.unit)})</span></li>`).join('')}</ul>
   <div class="chart-box" id="mentions-chart" role="img" aria-label="Line chart of three weekly series from ${esc(mentions.start.slice(0, 4))} to ${esc(refreshed)}, each indexed to its busiest week. The monthly table below has the numbers.">
     <noscript><p>The chart needs JavaScript. The monthly table below has the same numbers.</p></noscript>
   </div>
@@ -517,7 +517,7 @@ pages['/mentions/'] = page({
 <section>
   <h2 id="method">How each line is measured</h2>
   <p>Each week runs Monday to Sunday (UTC). A line’s weekly figure is the sum of its sources. The 4-week average smooths a line by averaging each week with the three before it. The index then divides each line by its own highest weekly figure in the range shown, so the lines share one scale without implying that a message, a commit and a page view weigh the same.</p>
-  ${mentions.lines.map((l, i) => `<h3><span class="key s${i + 1}"></span>${esc(l.label)}: ${esc(l.unit)}</h3>
+  ${mentions.lines.map((l, i) => `<h3><span class="swatch s${i + 1}"></span>${esc(l.label)}: ${esc(l.unit)}</h3>
   <ul class="sources">${l.sources.map((s) => {
     const src = mentions.sources[s];
     return `<li><a href="${esc(src.url)}">${esc(src.label)}</a>. ${mdi(src.how)} <span class="note">${sourceStatus(s)}</span></li>`;
