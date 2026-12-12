@@ -6,7 +6,7 @@ tagline: The state of play on Bitcoin's move to post-quantum signatures
 # Public address of the site, used for the absolute links in the feed. Override it
 # without editing this file: BASE_URL=... in the environment, or local/site.yaml.
 base_url: https://example.invalid/
-last_updated: 2026-12-11
+last_updated: 2026-12-12
 
 # Donations: the "Support this tracker" button in the header, the footer line,
 # and {{donate_url}} in content/sources.md all use this link.
@@ -21,7 +21,7 @@ summary:
   - "**No post-quantum change is in Bitcoin yet**, and none is scheduled. BIP-360 (P2MR) and BIP-361 (legacy sunset) are merged as *drafts* only."
   - "On **2026-12-02** US agencies said AI companies had found weaknesses in \"some cryptography currently in use\". They gave no algorithm and judged it not an \"immediate and widespread threat\". Anthropic and OpenAI confirmed their part on 12-05. [What we know →](/what-we-know/)"
   - "On **2026-12-03** nine Bitcoin Core contributors made post-quantum signatures their top priority, with draft proposals due by the **end of January 2027**. The first, the SHRINCS signature BIP, went in as [bitcoin/bips PR #2407](https://github.com/bitcoin/bips/pull/2407) on 12-10. The same day Matt Corallo, one of the nine, warned against waiting for proof of a break, which \"risks short-term mass theft\". [Timeline →](/timeline/)"
-  - "Their **2026-12-07 design** adds a new output with SHRINCS (hash-based) and P-521 leaves plus a \"Tripwire\". The fiercest debates are about the Tripwire, the missing plain secp256k1 option and P-521. [Proposals →](/proposals/)"
+  - "Their **2026-12-07 design** adds a new output with SHRINCS (hash-based) and P-521 leaves plus a \"Tripwire\". The fiercest debates are about the Tripwire, the missing plain secp256k1 option and P-521. On **12-11** a smaller rival appeared, Hashcover: P2MR and SHRINCS only. [Proposals →](/proposals/)"
   - "**What to do with ~7M exposed BTC** (freeze, throttle, rescue or nothing) is unresolved, and the core group takes no stance. Coinbase says all the BTC it stores will be quantum-resistant by **2027-01-19**. [Exposure →](/exposure/)"
 
 next_dates:

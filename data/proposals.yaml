@@ -16,7 +16,7 @@
 #   criticisms    list of Markdown strings (who said what, with links)
 #   links         list of {label, url}
 #
-# Status as checked on 2026-12-10.
+# Status as checked on 2026-12-12.
 
 proposals:
   - id: core-design
@@ -25,7 +25,7 @@ proposals:
     stage: design
     status: High-level design on Delving Bitcoin; BIP drafts with code promised by 2027-01-31 (the SHRINCS signature BIP is in as bitcoin/bips PR #2407)
     authors: Antoine Poinsot (posting), Andrew (surname not given), Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing
-    last_change: 2026-12-11
+    last_change: 2026-12-12
     summary: New output type with a SHRINCS leaf and a P-521 leaf, plus hybrids and a Tripwire
     objection: Mandatory Tripwire is paternalistic; no plain secp256k1 option; P-521 is an NSA/NIST curve
     what: |
@@ -42,7 +42,10 @@ proposals:
       - "**A mandatory Tripwire is paternalistic or close to confiscation:** Brandon Black (\"I personally will not migrate\", [#37](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/37)), calle (NACK, [#20](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/20)), benthecarman, moonsettler. Fabian Jahr: P2MR already hides keys, so the main argument for a Tripwire \"is gone\" ([#144](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/144))."
       - "**What counts as \"broken\"?** James O'Beirne objects that a tripwire treats a break as all-or-nothing ([Delving 3485](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/14)). Wuille called it \"a fair point\", and argues that without a built-in expectation many wallets would never add a backup path ([3485](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485))."
       - "**P-521 vs a Koblitz-style bigger curve or Decaf448:** benthecarman, Brandon Black, Maxim Orlovsky. Tim Ruffing defends P-521's many off-the-shelf implementations ([#125](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/125))."
-      - "**P-521 validation cost:** Poinsot, an author of the design, says it is \"possibly more expensive than today per byte\", which would affect block validation time and mining centralisation; it \"can be brought down, not clear how much yet\" ([X](https://x.com/darosior/status/2131227343100223922))."
+      - "**P-521 validation cost:** Poinsot, an author of the design, says it is \"possibly more expensive than today per byte\", which would affect block validation time and mining centralisation; it \"can be brought down, not clear how much yet\" ([X](https://x.com/darosior/status/2131227343100223922)). For the worst case, Poinsot proposes a signature cache that in testing cut about 20 s to about 2 s ([#200](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/200)), and notes that some later soft forks would defeat it ([#201](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/201))."
+      - "**Privacy:** a SHRINCS key shared across addresses links ECC spends, and stateful signatures reveal how often a key has signed: Dan Gould ([#203](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/203))."
+      - "**Too much new signing code before anyone can move:** Shehzan Maredia asks for a secp256k1-only leaf ([#195](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/195)). Specter1 answers that it would become the leaf everyone uses ([#199](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/199))."
+      - "**Tripwire should be opt-in, and secp256k1 needs hybrids and a fallback:** Gregory Maxwell, who also argues a larger curve \"is critical\" and that P-521 is \"the obvious choice\" ([Delving 3559](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12))."
       - "**HSM and centralisation pressure** from the curve choice: Ava Chow ([#113](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/113))."
       - "**Reacting to an undisclosed attack:** Robin Linus wants a zero-knowledge proof of any break first ([#8](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/8)); conduition would not deploy new ECC until the attack is proven ([#71](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/71))."
       - "**Do the minimum first** (P2MR + SHRINCS only): Jesse Posner, Joost Jager, Fabian Jahr."
@@ -50,6 +53,29 @@ proposals:
       - { label: Delving 3338 (the design), url: "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" }
       - { label: Joint statement (Delving 3166), url: "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166" }
       - { label: Wuille on ECC disabling (Delving 3485), url: "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485" }
+
+  - id: hashcover
+    name: Hashcover (P2MR + SHRINCS only)
+    layer: full-upgrade
+    stage: draft-external
+    status: "Posted 2026-12-11 with draft BIPs and code in the bitcoin-hashcover organisation; no pull request to bitcoin/bips"
+    authors: James O'Beirne (posting), Brandon Black, jonatack, rijndael, portlandhodl
+    last_change: 2026-12-11
+    summary: BIP-360 plus SHRINCS verification; secp256k1 stays, no P-521, no Tripwire
+    objection: Without a Tripwire or new curve, many wallets may never add a SHRINCS backup
+    what: |
+      A deliberately minimal subset of the core design: the P2MR output type and SHRINCS signature verification in existing tapscript, and nothing else. secp256k1 keeps working, and using SHRINCS is opt-in. The authors argue that secp256k1 may stay very useful even if weakened, and that a larger curve can be added later if needed. They say they are not aware of substantiated evidence of an ECC break.
+
+      Brandon Black has sketched optional later soft forks on top of it: larger Koblitz-style curves and per-key tripwires.
+    criticisms:
+      - "Cheap secp256k1 would stay the default, many wallets would never add SHRINCS, and a break would force a soft fork in a crisis: Specter1 ([#9](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/9))."
+      - "Leaving out a larger curve would push users to very large stateless SHRINCS signatures and slow migration: Gregory Maxwell ([#12](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12))."
+      - "Maxim Orlovsky finds the draft opcode specification incomplete and hard to review, and prefers reusing CHECKSIG ([#5](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/5))."
+    links:
+      - { label: Delving 3559, url: "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559" }
+      - { label: Black's three-tier path (Delving 3567), url: "https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567" }
+      - { label: BIP drafts, url: "https://github.com/bitcoin/bips/compare/master...bitcoin-hashcover:bips:p2mr-checkshrincs" }
+      - { label: Implementation, url: "https://github.com/bitcoin-hashcover/bitcoin/tree/p2mr-checkshrincs" }
 
   - id: shrincs
     name: SHRINCS
@@ -71,6 +97,7 @@ proposals:
       - "Stateless signatures cost about 90x today's on-chain cost without a witness discount: Antoine Riard ([Optech](https://bitcoinops.org/en/newsletters/2026/09/04/#shrincs-draft-bip))."
       - "Reusing state lets others forge signatures. The core design itself says \"wallet implementation problems are a concern\"."
       - "No xpub, MuSig or FROST equivalents, which breaks HD multisig: SomberNight ([#81](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/81))."
+      - "A backdoored signer could leak its seed through the signature's randomiser without failing verification: Connor Avila, who proposes a host and device exchange as a fix ([#206](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/206))."
       - "Little independent cryptanalysis yet: rijndael ([#16](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/16))."
     links:
       - { label: "BIP PR #2407", url: "https://github.com/bitcoin/bips/pull/2407" }
@@ -211,9 +238,9 @@ proposals:
     name: Simply Modernized Bitcoin Cryptography
     layer: alternative
     stage: design
-    status: Delving post, 2026-12-09
+    status: Delving post 2026-12-09; output-type BIP draft (P2ST) posted on Delving 2026-12-11
     authors: Maxim Orlovsky
-    last_change: 2026-12-09
+    last_change: 2026-12-11
     summary: P2MR + SHRINCS opcode + Decaf448 Schnorr opcodes; no Tripwire
     objection: New opcodes where the existing ones would do; Curve448 has a smaller margin than P-521
     what: |
@@ -223,6 +250,7 @@ proposals:
       - "Tim Ruffing prefers P-521's larger margin to Curve448's."
     links:
       - { label: Delving 3459, url: "https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459" }
+      - { label: P2ST BIP draft (Delving 3552), url: "https://delvingbitcoin.org/t/bip-draft-pay-to-script-tree-p2st-outputs-consensus-layer/3552" }
 
   - id: regscript
     name: RegScript and "CISA for PQ"

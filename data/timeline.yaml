@@ -1281,3 +1281,95 @@ entries:
         url: https://github.com/bitcoin/bips/pull/2409
       - label: "PR #2410"
         url: https://github.com/bitcoin/bips/pull/2410
+  - date: 2026-12-11
+    when: "2026-12-11 15:28 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'Shehzan Maredia, who is building the lending product Lava, asks for a secp256k1-only leaf and a SHRINCS+secp256k1 hybrid, so that users can move without new signing code: wallets would commit to the new keys without yet signing with them. Specter1 backs the hybrid but says a secp256k1-only leaf would become "what everyone uses all the time".'
+    who: "Shehzan Maredia; Specter1"
+    sources:
+      - label: "Delving 3338 (Maredia)"
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/195
+      - label: "Delving 3338 (Specter1)"
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/199
+  - date: 2026-12-11
+    when: "2026-12-11 16:27 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'Poinsot proposes caching signatures already checked within a script, to bound worst-case block validation time with P-521. In his testing it cuts that case from about 20 s to about 2 s, assuming P-521 costs at most 10x secp256k1 per byte. He adds that it is "not a silver bullet": some possible later soft forks would break the property it relies on. Average validation time is not addressed.'
+    who: "Antoine Poinsot"
+    sources:
+      - label: "Delving 3338 (post 200)"
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/200
+      - label: "Delving 3338 (post 201)"
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/201
+  - date: 2026-12-11
+    when: "2026-12-11 16:40 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'Dan Gould objects that the design weakens privacy: reusing one SHRINCS key across addresses links every ECC spend through the shared leaf hash, and stateful signatures show how many times a key has signed.'
+    who: "Dan Gould (bitgould)"
+    sources:
+      - label: "Delving 3338 (post 203)"
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/203
+  - date: 2026-12-11
+    when: "2026-12-11 18:20 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: Delving post; the prototype was not checked
+    text: 'Connor Avila raises that a backdoored signing device could leak its seed inside the 16-byte randomiser of a SHRINCS signature, which would still verify, and proposes that host and device choose it together. Avila says it is open whether that keeps the scheme secure.'
+    who: "Connor Avila"
+    sources:
+      - label: "Delving 3338 (post 206)"
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/206
+  - date: 2026-12-11
+    when: "2026-12-11 19:45 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: '**Hashcover**, a smaller rival to the core design: P2MR plus SHRINCS verification and nothing else, with no Tripwire and no P-521, and secp256k1 stays usable. James O''Beirne posted it for a group that includes Brandon Black, with draft BIPs and code. The authors say they are not aware of any substantiated evidence of an ECC break. Specter1 objects that wallets would keep to secp256k1 and many would never add the SHRINCS backup.'
+    who: "James O'Beirne; Brandon Black; jonatack; rijndael; portlandhodl"
+    sources:
+      - label: "Delving 3559"
+        url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559
+      - label: "X"
+        url: https://x.com/jamesob/status/2131475522525831211
+      - label: "Delving 3559 (Specter1)"
+        url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/9
+  - date: 2026-12-11
+    when: "2026-12-11 22:23 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: Delving post; the code was not reviewed
+    text: 'Brandon Black sets out three separate soft forks that start with Hashcover: then larger Koblitz-style curves (383- and 511-bit), then tripwires that each script opts into, key by key. Black says there are draft BIPs and two implementations, one on Bitcoin Core.'
+    who: "Brandon Black"
+    sources:
+      - label: "Delving 3567"
+        url: https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567
+  - date: 2026-12-12
+    when: "2026-12-12 00:33 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'Maxwell, answering Hashcover: a larger curve as an option "is critical" and P-521 is "the obvious choice", because stateless SHRINCS signatures are so large that migration would be far slower without it. Maxwell also rejects the core design''s mandatory Tripwire and wants secp256k1 hybrids and fallbacks.'
+    who: "Gregory Maxwell"
+    sources:
+      - label: "Delving 3559 (post 12)"
+        url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12
+  - date: 2026-12-12
+    when: "2026-12-12 04:20 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'Osuntokun posts a design for hybrid post-quantum Lightning channels: a MuSig2 elliptic-curve path for normal use and a path that also requires SHRINCS signatures. By the post''s estimate, opening and force-closing a channel takes 2,224 vB with stateful signatures and 11,223 vB with stateless ones, against 1,019 vB on the elliptic-curve path.'
+    who: "Olaoluwa Osuntokun (roasbeef)"
+    sources:
+      - label: "Delving 3575"
+        url: https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575
+      - label: "Design repo"
+        url: https://github.com/Roasbeef/pq-lightning-channels
