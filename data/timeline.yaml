@@ -1373,3 +1373,86 @@ entries:
         url: https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575
       - label: "Design repo"
         url: https://github.com/Roasbeef/pq-lightning-channels
+  - date: 2026-12-12
+    when: "2026-12-12 12:30 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    text: 'Tim Ruffing, one of the nine, publishes "Why Bitcoin needs to move off secp256k1 quickly". Ruffing says nobody outside the briefings can rule out a "very bad attack" on 256-bit curves, that such an attack needs no quantum computer, that waiting for proof would let the labs "decide when Bitcoin migrates", and that moving off secp256k1 quickly "has to be Bitcoin''s top priority".'
+    who: Tim Ruffing
+    sources:
+      - label: Delving 3588
+        url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588
+  - date: 2026-12-12
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: Delving posts and posts on X
+    text: 'A plain secp256k1 option in the new output: Wuille agrees with Ruffing that it should be there only as part of a hybrid, and Poinsot says it "will do more harm than good" (and that they would be more willing to compromise on the Tripwire). Murch wrote on 12-13 that keeping it "may be preferable to no soft fork", but would not put their name on such a proposal. Maredia answers Ruffing that there is no evidence secp256k1 is affected, and that uncertainty calls for more options, including secp256k1.'
+    who: Pieter Wuille; Antoine Poinsot; Murch; Shehzan Maredia
+    sources:
+      - label: Delving 3588 (Wuille)
+        url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/29
+      - label: X (Poinsot)
+        url: https://x.com/darosior/status/2131809475082265059
+      - label: X (Murch)
+        url: https://x.com/murchandamus/status/2131994342336364576
+      - label: Delving 3588 (Maredia)
+        url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/26
+  - date: 2026-12-12
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: Delving posts and posts on X
+    text: 'What to ship first is now argued openly. Sjors Provoost says that if Ruffing is right the Tripwire should be dropped, and that fixing only the elliptic-curve problem first is worth considering; Matthew Zipkin asks about shipping P-521 before post-quantum signatures, and Murch prefers a bigger curve as the first step. Corallo answers a call for P-521 alone that SHRINCS is nearly done and a second emergency migration should be avoided; O''Beirne favours SHRINCS alone first.'
+    who: Sjors Provoost; Matthew Zipkin; Murch; Matt Corallo; James O'Beirne
+    sources:
+      - label: Delving 3588 (Provoost)
+        url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/20
+      - label: Delving 3588 (Zipkin)
+        url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/8
+      - label: X (Murch)
+        url: https://x.com/murchandamus/status/2131778116129599924
+      - label: X (Corallo)
+        url: https://x.com/TheBlueMatt/status/2131864332816584824
+      - label: Delving 3588 (O'Beirne)
+        url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/3
+  - date: 2026-12-12
+    when: "2026-12-12 18:17 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: comments on the pull request
+    text: 'Rubin gives a "concept NACK" to SHRINCS as one combined scheme, preferring separate key types and opcodes for stateful and stateless signing. Jonas Nick answers that the stateful path can be disabled when a key is generated; conduition that separate schemes would let a signer use a stateful key with no recovery path, "a footgun".'
+    who: Jeremy Rubin; Jonas Nick; conduition
+    sources:
+      - label: "PR #2407 (Rubin)"
+        url: https://github.com/bitcoin/bips/pull/2407#issuecomment-7657265470
+      - label: "PR #2407 (Nick)"
+        url: https://github.com/bitcoin/bips/pull/2407#issuecomment-7658200060
+      - label: "PR #2407 (conduition)"
+        url: https://github.com/bitcoin/bips/pull/2407#issuecomment-7661691256
+  - date: 2026-12-12
+    when: "2026-12-12 19:54 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: the pull request on GitHub; the code was not reviewed
+    text: 'A classical-only bigger-curve draft is opened as BIP pull request #2416, "The Big Beautiful Curve": a new SegWit v3 output with Schnorr signatures on the 512-bit Finney-512 curve from Osuntokun''s research, and no post-quantum signatures. The author calls the curve an unfinalized candidate that needs external cryptographic review. It has no BIP number.'
+    who: Justin (shocknet)
+    sources:
+      - label: "PR #2416"
+        url: https://github.com/bitcoin/bips/pull/2416
+      - label: Delving 3557
+        url: https://delvingbitcoin.org/t/draft-bip-segwit-v3-512-bit-curve-upgrade-the-big-beautiful-curve-finney-512/3557
+  - date: 2026-12-12
+    when: "2026-12-12 21:22 UTC"
+    era: december-2026
+    track: bitcoin-dev
+    confirmation: primary
+    confirmation_note: Delving post; the code was not reviewed
+    text: 'James Tagg releases the first code for QSAVE, with four draft BIPs: after activation, spends of existing outputs carry a second proof (an SLH-DSA signature or a zero-knowledge proof of the wallet seed), no coins are burned and no spend has a deadline. Coins with neither, such as early pay-to-public-key outputs, would be released by a pool of keyholders on evidence of ownership.'
+    who: James Tagg
+    sources:
+      - label: Delving 3607
+        url: https://delvingbitcoin.org/t/qsave-no-burn-quantum-migration-proposal-quantum-secure-asset-verification-escrow-qsave/3607
